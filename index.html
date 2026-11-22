@@ -1,0 +1,2004 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Patrick Vachon — artiste pluridisciplinaire</title>
+<style>
+/* ============================================================
+   LA GALERIE GRISE
+   « Une galerie au gris de chambre noire, qui se tait devant
+     les œuvres ; un seul fil rouge pour guider la main. »
+   ADN PhotoGray : gris photographique, Futura petites capitales,
+   rouge #EC001E au survol seulement.
+   Mouvement codifié : la saccade du stop motion « Fleur Bleu » —
+   les images et les blocs entrent par paliers secs (timing steps,
+   image par image), jamais en fondu doux. Le texte, lui, ne bouge pas.
+   ============================================================ */
+:root{
+  --red:#EC001E;
+  --ink:#232323;
+  --ink2:#333;
+  --ink3:#565656;
+  --line:#d8d8d8;
+  --line2:#c4c4c4;
+  --paper:#f7f7f5;
+  --shadow:0 1px 2px rgba(0,0,0,.12),0 12px 40px rgba(0,0,0,.14);
+  --frame-shadow:0 4px 18px rgba(0,0,0,.12);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Futura,"Trebuchet MS","Century Gothic",Verdana,sans-serif;
+  font-weight:400;
+  font-size:16.5px;
+  line-height:1.7;
+  color:var(--ink);
+  background:linear-gradient(180deg,#d9d9d9 0%,#c6c6c6 38%,#b8b8b8 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:var(--ink2);text-decoration:none;transition:color .35s ease}
+a:hover{color:var(--red)}
+h1,h2,h3{font-weight:500;letter-spacing:.01em;line-height:1.25;margin:0;color:#222}
+::selection{background:var(--red);color:#fff}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1!important}
+}
+
+/* Colonne centrale claire, comme PhotoGray */
+.sheet{
+  max-width:1020px;
+  margin:28px auto 36px;
+  background:var(--paper);
+  box-shadow:var(--shadow);
+  border:1px solid #a9a9a9;
+}
+
+/* Navigation — barre fine, identique partout. Rouge au survol seulement. */
+.main-nav{
+  border-bottom:1px solid var(--line);
+  margin:0 38px;
+  padding:14px 6px 12px;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;
+}
+.main-nav button{
+  appearance:none;border:none;background:transparent;cursor:pointer;
+  font-family:inherit;
+  font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+  color:#4a4a4a;padding:7px 12px;
+  transition:color .35s ease;
+}
+.main-nav button:hover{color:var(--red)}
+.main-nav button.active{color:#161616;font-weight:600}
+
+/* Pages — entrée par paliers secs, au rythme du stop motion :
+   six photogrammes francs sur 0,66 s, aucun fondu */
+.page{display:none;padding:44px 54px 58px;animation:pageIn .66s steps(1,end) both}
+.page.active{display:block}
+@keyframes pageIn{
+  0%{opacity:0}
+  20%{opacity:.16}
+  40%{opacity:.36}
+  60%{opacity:.58}
+  80%{opacity:.8}
+  100%{opacity:1}
+}
+
+/* Révélation au défilement — la saccade, franche : les images et les
+   blocs entrent par un vrai saut de 28 px en six photogrammes secs
+   (0,66 s, steps), puis le photogramme « se place » d'un dernier à-coup.
+   Les délais sont quantifiés sur la grille du battement (multiples de
+   120 ms, posés par le script) pour que les éléments d'un même lot
+   tombent l'un après l'autre, comme des images successives.
+   Le texte des paragraphes n'est jamais touché. Sans JavaScript, tout
+   est visible ; en reduced-motion, tout est statique (bloc plus haut). */
+.rv .reveal{opacity:0}
+.rv .reveal.in{animation:cadreIn .78s steps(1,end) both;animation-delay:var(--d,0ms)}
+@keyframes cadreIn{
+  0%{opacity:0;transform:translateY(40px)}
+  16%{opacity:.28;transform:translateY(31px)}
+  33%{opacity:.48;transform:translateY(23px)}
+  50%{opacity:.66;transform:translateY(15px)}
+  66%{opacity:.8;transform:translateY(8px)}
+  83%{opacity:.93;transform:translateY(-3px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+.page-head{text-align:center;margin-bottom:36px}
+.page-head h2{
+  font-size:clamp(1.5rem,3.4vw,2.05rem);font-weight:400;
+  letter-spacing:.1em;text-transform:uppercase;
+}
+.page-head .dates{margin-top:10px;color:var(--ink3);font-size:.82rem;letter-spacing:.22em;text-transform:uppercase}
+.page-head p.lead{max-width:62ch;margin:16px auto 0;color:var(--ink2);font-size:1.02rem}
+.prose{max-width:68ch;margin:0 auto}
+.prose p{color:#232323;margin:0 0 1.35em}
+.prose p:last-child{margin-bottom:0}
+.prose.bio h3{
+  font-size:1.08rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:#3d3d3d;margin:2.1em 0 1em;line-height:1.35;
+}
+.prose.bio h3:first-of-type{margin-top:.4em}
+.prose.bio h4{
+  font-size:.92rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink3);margin:1.75em 0 .45em;line-height:1.4;
+}
+.prose.bio h4 + p{margin-top:0}
+
+/* Légendes système — format unique : Titre — année, médium */
+.caption{
+  font-size:.76rem;color:var(--ink3);text-align:center;margin-top:12px;
+  letter-spacing:.18em;text-transform:uppercase;line-height:1.6;
+}
+.small-note{font-size:.9rem;color:var(--ink3)}
+
+/* Cadre blanc fin + ombre douce — le traitement unique de TOUTES les images */
+.framed{
+  background:#fff;padding:10px;border:1px solid var(--line);
+  box-shadow:var(--frame-shadow);
+}
+figure{margin:0}
+
+/* Emplacement d'image nommé — attend son image, sans rien simuler */
+.slot-empty{
+  aspect-ratio:3/2;background:#ececea;display:grid;place-items:center;
+  color:var(--ink3);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+  text-align:center;padding:16px;line-height:1.7;
+}
+.slot-empty.wide{aspect-ratio:16/9}
+
+/* ---------- ACCUEIL : l'image d'abord, le nom ensuite ---------- */
+.opening{max-width:880px;margin:6px auto 0}
+.opening img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#111}
+/* Le cadre 16:9 est porté par un conteneur, jamais par la vidéo elle-même :
+   sur téléphone, la vidéo seule prenait son format natif et déformait
+   l'ouverture (cadre presque portrait, fleur rognée). Le conteneur
+   impose le même cadre partout. */
+.hero-media{position:relative;aspect-ratio:16/9;background:#111;overflow:hidden}
+.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* Repli stop motion : si la vidéo ne démarre pas (lecture automatique
+   bloquée), les six photogrammes défilent à coups secs dans le même
+   cadre — la boucle bouge quand même, sans fondu. */
+.hero-media .hero-frames{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero-media .hero-frames[hidden]{display:none}
+.nameplate{text-align:center;margin:34px auto 0}
+.nameplate h1{
+  font-size:clamp(2rem,5.2vw,3rem);
+  font-weight:400;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#1f1f1f;
+}
+.nameplate .subtitle{
+  margin:10px 0 0;
+  font-size:.98rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--ink3);
+}
+.nameplate .rule{width:64px;height:1px;background:var(--line2);margin:26px auto 0}
+.bio{margin-top:38px}
+
+/* Photogrammes — la boucle « Fleur Bleu » décomposée en six images fixes,
+   comme une planche-contact. Le contour rouge avance d'une image à l'autre
+   par sauts secs (script), au pas du stop motion ; statique en reduced-motion. */
+.filmstrip{max-width:880px;margin:30px auto 0}
+.fs-track{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.fs-track figure{margin:0;background:#fff;padding:5px;border:1px solid var(--line);box-shadow:var(--frame-shadow)}
+.fs-track figure.on{outline:2px solid var(--red);outline-offset:2px}
+.fs-track img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.filmstrip .caption{margin-top:14px}
+@media (max-width:720px){.fs-track{grid-template-columns:repeat(3,1fr)}}
+
+/* Portrait d'atelier — au plus sa largeur native (626 px), cadre blanc du site */
+.portrait-atelier{max-width:626px;margin:0 auto 32px}
+.portrait-atelier img{width:100%;height:auto}
+
+/* Les trois portes du bas d'accueil — une image chacune */
+.doors{
+  max-width:880px;margin:48px auto 0;
+  border-top:1px solid var(--line);padding-top:34px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+}
+.door{
+  display:block;width:100%;padding:0;border:none;background:none;cursor:pointer;
+  font-family:inherit;text-align:center;
+}
+.door .framed{display:block}
+.door img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:opacity .5s ease}
+.door:hover img{opacity:.85}
+.door .door-label{
+  display:block;margin-top:12px;
+  font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);
+  transition:color .35s ease;
+}
+.door:hover .door-label{color:var(--red)}
+
+/* ---------- GABARIT « FICHE DE GALERIE » ---------- */
+.fiche{
+  max-width:880px;margin:30px auto 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:6px 2px;
+}
+.fiche-row{
+  display:grid;grid-template-columns:190px 1fr;gap:22px;
+  padding:9px 0;border-bottom:1px solid #e6e6e2;
+}
+.fiche-row:last-child{border-bottom:none}
+.fiche-row .k{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);padding-top:3px}
+.fiche-row .v{color:#232323}
+.fiche-audio{max-width:880px;margin:0 auto}
+.fiche-audio .a-title{font-size:.76rem;color:var(--ink3);margin:0 0 10px;letter-spacing:.18em;text-transform:uppercase}
+.fiche-audio audio{width:100%}
+
+/* Ouverture de projet — pleine largeur */
+.hero{max-width:880px;margin:0 auto}
+.hero img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.hero.film img{aspect-ratio:16/9}
+
+/* Média à place fixe : le lecteur vidéo, grand, sous l'image d'ouverture */
+.media-block{max-width:880px;margin:30px auto 0}
+.media-block h3{font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);text-align:center;margin-bottom:16px;font-weight:500}
+.media-block video{width:100%;background:#111;border:1px solid var(--line2)}
+
+/* Séquence d'images rythmée : 1 pleine largeur / 2 demi-largeur */
+.seq{max-width:880px;margin:40px auto 0;display:grid;gap:26px}
+.seq-pair{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.seq img{width:100%;aspect-ratio:3/2;object-fit:cover}
+
+/* Filet fin entre les blocs */
+.text-rule{width:64px;height:1px;background:var(--line2);margin:38px auto}
+
+/* Galerie du Prisme — passage d'image par paliers secs, rien d'autre */
+.gallery{max-width:880px;margin:40px auto 0}
+.gallery-main{position:relative;background:#e9e9e6;overflow:hidden;aspect-ratio:3/2}
+.gallery-main img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity .66s steps(6,end);pointer-events:none;
+}
+.gallery-main img.on{opacity:1}
+.gal-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px}
+.gal-nav button{
+  appearance:none;border:1px solid var(--line2);background:#fff;color:var(--ink2);
+  width:40px;height:40px;border-radius:50%;font-size:1.25rem;line-height:1;cursor:pointer;font-family:inherit;
+  display:grid;place-items:center;transition:color .3s,border-color .3s;
+}
+.gal-nav button:hover{color:var(--red);border-color:var(--red)}
+.gal-count{font-size:.78rem;color:var(--ink3);letter-spacing:.18em}
+.gal-thumbs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.gal-thumbs button{
+  width:92px;aspect-ratio:3/2;padding:0;border:2px solid transparent;background:none;cursor:pointer;opacity:.55;transition:opacity .4s,border-color .4s;overflow:hidden;
+}
+.gal-thumbs button img{width:100%;height:100%;object-fit:cover}
+.gal-thumbs button.on{border-color:var(--red);opacity:1}
+.gal-thumbs button:hover{opacity:1}
+
+/* Liste des projets — survol = le rouge, rien d'autre */
+.project-list{max-width:820px;margin:0 auto;display:grid;gap:0}
+.project-row{
+  display:grid;grid-template-columns:190px 1fr;gap:26px;align-items:center;
+  width:100%;text-align:left;background:transparent;border:none;border-bottom:1px solid var(--line);
+  padding:24px 6px;cursor:pointer;font-family:inherit;color:var(--ink);
+}
+.project-row:first-child{border-top:1px solid var(--line)}
+.project-row .thumb{aspect-ratio:3/2;overflow:hidden;background:#e6e6e3;border:1px solid var(--line)}
+.project-row .thumb img{width:100%;height:100%;object-fit:cover}
+.project-row .thumb-empty{display:grid;place-items:center;color:var(--ink3);font-size:.8rem;letter-spacing:.08em;text-align:center;padding:10px}
+.project-row h3{font-size:1.3rem;font-weight:500;transition:color .3s}
+.project-row:hover h3{color:var(--red)}
+.project-row .yr{font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-top:3px}
+.project-row p{color:var(--ink2);margin:8px 0 0;font-size:.97rem;max-width:52ch}
+.project-row .go{margin-top:8px;font-size:.88rem;color:var(--ink3)}
+.project-row:hover .go{color:var(--red)}
+
+/* Retour / projet suivant */
+.back-row{max-width:880px;margin:0 auto 28px}
+.back-btn{
+  appearance:none;border:none;background:none;cursor:pointer;font-family:inherit;
+  font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);padding:4px 0;
+}
+.back-btn:hover{color:var(--red)}
+.next-row{max-width:880px;margin:42px auto 0;border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.next-row button{
+  appearance:none;border:none;background:none;cursor:pointer;font-family:inherit;font-size:.92rem;color:var(--ink2);padding:4px 0;text-align:left;
+}
+.next-row button:hover{color:var(--red)}
+.next-row button span{display:block;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:3px}
+
+/* Grilles régulières — Photos et index des films : 3:2 partout, gouttières constantes */
+.photo-grid,.film-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:900px;margin:0 auto;
+}
+.photo-grid figure,.film-grid figure{margin:0}
+.photo-grid button,.film-grid button{
+  display:block;width:100%;padding:0;border:none;background:none;cursor:pointer;font-family:inherit;text-align:center;
+}
+.photo-grid .framed,.film-grid .framed{display:block}
+.photo-grid .framed img,.film-grid .framed img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:opacity .5s ease}
+.photo-grid button:hover .framed img,.film-grid button:hover .framed img{opacity:.85}
+.photo-grid figcaption,.film-grid figcaption{
+  margin-top:10px;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);line-height:1.6;
+}
+/* Visionneuse plein écran — l'image prend toute la surface de l'écran,
+   entière et sans recadrage (object-fit:contain), pour qu'on puisse
+   vraiment la juger. Fond noir de chambre noire, commandes minimales :
+   compteur, plein écran navigateur, fermer, précédente / suivante. */
+.lightbox{
+  position:fixed;inset:0;z-index:100;background:#111;
+  display:none;width:100vw;height:100vh;height:100dvh;
+  --lb-padx:148px;--lb-pady:152px;
+}
+.lightbox.open{display:flex;flex-direction:column}
+.lightbox figure{margin:0;flex:1;min-height:0;display:flex;flex-direction:column;width:100%;text-align:center}
+.lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:100%;padding:58px 68px 6px;overflow:hidden}
+/* L'image est dimensionnée par la fenêtre elle-même (vw / dvh), sans
+   plafond en pixels : elle grandit et rapetisse avec la fenêtre, et
+   object-fit:contain l'agrandit entière, jamais recadrée. */
+.lightbox img{
+  flex:none;
+  width:calc(100vw - var(--lb-padx));
+  height:calc(100dvh - var(--lb-pady));
+  max-width:none;max-height:none;
+  object-fit:contain;margin:0 auto;cursor:zoom-in;
+}
+/* Zoom — l'image passe au double de la taille fenêtre, défiliable
+   dans tous les sens pour inspecter un détail. */
+.lb-stage.zoom{overflow:auto;display:flex;align-items:flex-start;justify-content:flex-start}
+.lb-stage.zoom img{
+  width:calc((100vw - var(--lb-padx)) * 2);
+  height:calc((100dvh - var(--lb-pady)) * 2);
+  margin:auto;cursor:zoom-out;
+}
+.lightbox figcaption{flex:none;color:#ddd;padding:10px 18px 16px;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;line-height:1.6}
+/* Mot affiché quand le navigateur refuse le vrai plein écran (aperçu
+   encadré) : on le dit, et on offre l'image seule, qui elle s'ouvre
+   en pleine fenêtre. */
+.lb-note{
+  position:absolute;top:64px;left:50%;transform:translateX(-50%);z-index:4;
+  width:max-content;max-width:min(600px,92vw);
+  background:rgba(18,18,18,.94);border:1px solid rgba(255,255,255,.4);color:#eee;
+  padding:11px 18px;font-size:.88rem;line-height:1.55;text-align:center;margin:0;
+}
+.lb-note[hidden]{display:none}
+.lb-note a{color:#fff;text-decoration:underline}
+.lb-note a:hover{color:var(--red)}
+.lb-top{
+  position:absolute;top:0;left:0;right:0;z-index:3;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:12px 14px;
+}
+.lb-count{color:#bbb;font-size:.8rem;letter-spacing:.18em;padding-left:6px}
+.lb-actions{display:flex;align-items:center;gap:10px}
+.lb-fs{
+  appearance:none;border:1px solid rgba(255,255,255,.5);background:rgba(17,17,17,.55);color:#fff;
+  font-family:inherit;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;
+  padding:10px 14px;border-radius:999px;cursor:pointer;
+}
+.lb-fs:hover{color:var(--red);border-color:var(--red)}
+.lightbox .lb-close{
+  width:44px;height:44px;border-radius:50%;flex:none;
+  border:1px solid rgba(255,255,255,.5);background:rgba(17,17,17,.55);color:#fff;font-size:1.3rem;cursor:pointer;font-family:inherit;
+  display:grid;place-items:center;line-height:1;
+}
+.lightbox .lb-close:hover{color:var(--red);border-color:var(--red)}
+.lb-nav{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+  width:48px;height:48px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.5);background:rgba(17,17,17,.55);color:#fff;
+  font-size:1.6rem;line-height:1;cursor:pointer;font-family:inherit;
+  display:grid;place-items:center;
+}
+.lb-nav:hover{color:var(--red);border-color:var(--red)}
+.lb-prev{left:12px}
+.lb-next{right:12px}
+.lb-nav[hidden]{display:none}
+@media (max-width:720px){
+  .lightbox{--lb-padx:20px;--lb-pady:150px}
+  .lb-stage{padding:58px 10px 4px}
+  .lb-nav{width:42px;height:42px;font-size:1.4rem}
+  .lb-prev{left:6px}
+  .lb-next{right:6px}
+  .lb-fs{padding:9px 11px}
+  .lb-note{top:60px}
+}
+
+/* Processus — séquence numérotée (Fonderie) */
+.steps{max-width:880px;margin:40px auto 0;display:grid;gap:0}
+.step{
+  display:grid;grid-template-columns:64px 1fr;gap:24px;
+  padding:28px 2px;border-bottom:1px solid var(--line);
+}
+.step:first-child{border-top:1px solid var(--line)}
+.step .num{
+  font-size:1.7rem;font-weight:400;color:var(--ink3);line-height:1.1;text-align:center;
+}
+.step h3{font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:8px}
+.step p{color:#232323;margin:0;max-width:56ch}
+.step .slot{margin-top:18px;max-width:520px}
+
+/* Dossier de presse — liste sèche datée */
+.press-list{max-width:680px;margin:0 auto}
+.press-item{border-bottom:1px solid var(--line);padding:16px 2px;display:grid;grid-template-columns:150px 1fr;gap:22px}
+.press-item:first-child{border-top:1px solid var(--line)}
+.press-item .k{font-size:.82rem;letter-spacing:.14em;color:var(--ink2);padding-top:2px;font-weight:500}
+.press-item .v{color:#232323}
+.press-item .v strong{font-weight:600;color:#222}
+
+/* Contact — sobre, centré */
+.contact-block{max-width:560px;margin:0 auto;text-align:center}
+.contact-block .mail{font-size:1.25rem;letter-spacing:.04em}
+.contact-block p{color:var(--ink2)}
+
+/* Pied de page mince */
+.site-foot{
+  border-top:1px solid var(--line);
+  margin:0 38px;
+  padding:20px 6px 26px;
+  text-align:center;
+  color:var(--ink3);font-size:.88rem;
+}
+.site-foot p{margin:2px 0}
+.site-foot a{color:var(--ink2)}
+.site-foot a:hover{color:var(--red)}
+
+
+/* ---------- GLACÉ CORRIGÉ — UN seul panneau, statique, sur l'accueil ----------
+   À cheval sur le bord bas de l'image principale : moitié sur le gris du cadre,
+   moitié sur la photo. Le flou est DANS la texture d'eau pré-floutée
+   (assets-b/img-81a9d25a85e2.jpg), jamais calculé en direct ; seul un miroitement
+   d'opacité avance par gros paliers lents, sur ~30 s. Aucun panneau ailleurs, jamais sur la navigation.
+   Repli solide si backdrop-filter n'est pas supporté ; effet coupé en reduced-motion. */
+.opening .framed{position:relative}
+.glace-panel{
+  position:absolute;left:30px;bottom:0;transform:translateY(50%);z-index:2;
+  max-width:min(340px,72%);
+  padding:13px 20px 12px;
+  background:rgba(247,247,244,.82);
+  background-image:url("assets-b/img-81a9d25a85e2.jpg");
+  background-size:cover;background-position:center;
+  background-blend-mode:screen;
+  -webkit-backdrop-filter:blur(5px) saturate(1.15);
+  backdrop-filter:blur(5px) saturate(1.15);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 8px 26px rgba(50,60,66,.16), inset 0 1px 0 rgba(255,255,255,.75);
+  overflow:hidden;text-align:left;
+}
+.glace-panel::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(60% 90% at 22% 18%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%);
+  animation:glaceShine 30s steps(6,end) infinite alternate;
+}
+@keyframes glaceShine{from{opacity:.15}to{opacity:.95}}
+.glace-panel .gp-title{
+  position:relative;z-index:1;display:block;
+  font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:#1c1c1c;line-height:1.4;
+}
+.glace-panel .gp-year{
+  position:relative;z-index:1;display:block;margin-top:2px;
+  font-size:.8rem;letter-spacing:.24em;color:#333;
+}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+  .glace-panel{background:#f0f1ee;background-image:none}
+}
+.opening figcaption.caption{margin-top:52px}
+@media (prefers-reduced-motion:reduce){
+  .glace-panel{background:#f2f3f0;background-image:none}
+  .glace-panel::after{display:none}
+}
+
+/* Photos — sélection recadrée : grille uniforme 3:2 et une photo vedette
+   en tête de page. Le clic ouvre toujours l'image entière, sans recadrage. */
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.photo-grid figure{margin:0}
+.photo-grid .framed img{aspect-ratio:3/2;height:auto;width:100%}
+.photo-feature{max-width:900px;margin:0 auto 22px}
+.photo-feature button{display:block;width:100%;padding:0;border:none;background:none;cursor:pointer;font-family:inherit}
+.photo-feature .framed{display:block}
+.photo-feature .framed img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:opacity .5s ease}
+.photo-feature button:hover .framed img{opacity:.88}
+.photo-feature figcaption{margin-top:10px;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);line-height:1.6;text-align:center}
+
+/* Films — cartes uniformes, lecteur 16:9 responsive */
+.section-band{max-width:900px;margin:46px auto 0;padding:22px 26px;text-align:center;position:relative;overflow:hidden}
+.section-band h3{font-size:1.25rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.section-band p{color:var(--ink2);margin:8px auto 0;font-size:.97rem;max-width:56ch}
+.film-list{display:grid;grid-template-columns:1fr 1fr;gap:28px 24px;max-width:900px;margin:28px auto 0}
+.film-card{margin:0}
+.film-card .framed{display:block}
+.yt-wrap{display:block;position:relative;aspect-ratio:16/9;background:#111}
+.yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+/* Façade YouTube — photogramme + bouton ; l'iframe ne se charge qu'au clic */
+.yt-facade{position:relative;display:block;width:100%;padding:0;border:none;background:#111;cursor:pointer;font-family:inherit}
+.yt-facade img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:opacity .5s ease}
+.yt-facade:hover img{opacity:.88}
+.yt-facade .play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.yt-facade .play-btn{
+  width:68px;height:48px;border-radius:12px;background:rgba(18,18,18,.85);
+  display:grid;place-items:center;transition:background .3s ease;
+}
+.yt-facade:hover .play-btn,.yt-facade:focus-visible .play-btn{background:var(--red)}
+.yt-facade .play-btn::after{
+  content:"";width:0;height:0;margin-left:4px;
+  border-left:17px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;
+}
+.film-card .still-btn{display:block;width:100%;padding:0;border:none;background:none;cursor:pointer;font-family:inherit}
+.film-card .still-btn .framed img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:opacity .5s ease}
+.film-card .still-btn:hover .framed img{opacity:.85}
+.film-card .still-img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.film-card figcaption{margin-top:10px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);text-align:center;line-height:1.6}
+.film-card .slot-empty{aspect-ratio:16/9}
+/* Films sans photogramme : carte-titre assumée, pas un emplacement vide */
+.film-card .title-card{
+  aspect-ratio:16/9;background:#ececea;display:grid;place-items:center;text-align:center;padding:16px;
+}
+.film-card .title-card .tc-title{
+  font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:500;line-height:1.5;
+}
+.film-card .title-card .tc-sub{
+  display:block;margin-top:6px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);font-weight:400;
+}
+
+/* Dossier de presse — les articles en citations : grande citation tirée de
+   l'article, court extrait, source complète, scan au clic pour agrandir */
+.press-quotes{max-width:780px;margin:0 auto;display:grid;gap:56px}
+.press-entry{display:grid;grid-template-columns:1fr 188px;gap:30px;align-items:start}
+.press-entry blockquote{margin:0}
+.press-entry .pq-quote{
+  font-size:clamp(1.28rem,2.5vw,1.55rem);line-height:1.5;font-weight:500;color:#1c1c1c;
+}
+.press-entry .pq-who{color:var(--ink2);margin:10px 0 0;font-size:.95rem}
+.press-entry .pq-excerpt{color:var(--ink);margin:16px 0 0;max-width:56ch}
+.press-entry .pq-source{
+  margin-top:14px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);line-height:1.7;
+}
+.press-entry .pq-source strong{color:var(--ink);font-weight:600}
+.pq-scan{margin:0}
+.pq-scan button{display:block;width:100%;padding:0;border:none;background:none;cursor:pointer;font-family:inherit}
+.pq-scan .framed{display:block}
+.pq-scan .framed img{width:100%;height:auto;transition:opacity .5s ease}
+.pq-scan button:hover .framed img{opacity:.88}
+.pq-scan figcaption{margin-top:10px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);text-align:center;line-height:1.6}
+@media (max-width:720px){
+  .press-entry{grid-template-columns:1fr}
+  .pq-scan{max-width:240px}
+}
+
+/* Mosaïques — les pièces en grand, l'une sous l'autre, légende dessous */
+.mosa-gallery{max-width:880px;margin:44px auto 0;display:grid;gap:48px}
+.mosa-gallery figure{margin:0}
+.mosa-gallery button{display:block;width:100%;padding:0;border:none;background:none;cursor:pointer;font-family:inherit}
+.mosa-gallery .framed{display:block}
+.mosa-gallery .framed img{width:100%;height:auto;transition:opacity .5s ease}
+.mosa-gallery button:hover .framed img{opacity:.88}
+.mosa-gallery .narrow{max-width:716px;margin:0 auto;width:100%}
+
+/* Expositions — les œuvres en proportions naturelles (aucun recadrage), colonnes fluides */
+.expo-gallery{display:block;columns:3;column-gap:22px;max-width:900px;margin:44px auto 0}
+.expo-gallery figure{break-inside:avoid;margin:0 0 22px}
+.expo-gallery button{display:block;width:100%;padding:0;border:none;background:none;cursor:pointer;font-family:inherit;text-align:center}
+.expo-gallery .framed{display:block}
+.expo-gallery .framed img{width:100%;height:auto;transition:opacity .5s ease}
+.expo-gallery button:hover .framed img{opacity:.88}
+.expo-gallery figcaption{margin-top:10px;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);line-height:1.6;text-align:center}
+.press-subhead{text-align:center;margin:56px auto 26px;font-size:1.05rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+
+/* Audio — Bandcamp : la liste des albums */
+.album-list{max-width:700px;margin:0 auto}
+.album-row{display:grid;grid-template-columns:1fr auto;gap:6px 22px;align-items:baseline;padding:16px 2px;border-bottom:1px solid var(--line)}
+.album-row:first-child{border-top:1px solid var(--line)}
+.album-row .a-name{font-size:1.08rem;font-weight:500;color:#222}
+.album-row .a-meta{grid-column:1;color:var(--ink3);font-size:.9rem}
+.album-row .a-link{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.bandcamp-block{max-width:880px;margin:36px auto 0;text-align:center}
+.bandcamp-block p{color:var(--ink2);max-width:58ch;margin:0 auto 10px}
+
+@media (max-width:720px){
+  .photo-grid{grid-template-columns:repeat(2,1fr)}
+  .expo-gallery{columns:2}
+  .film-list{grid-template-columns:1fr}
+  .album-row{grid-template-columns:1fr}
+}
+
+@media (max-width:720px){
+  .sheet{margin:0 auto;border-left:none;border-right:none}
+  .page{padding:32px 22px 44px}
+  .main-nav,.site-foot{margin-left:18px;margin-right:18px}
+  .main-nav{gap:2px 4px;padding:12px 0 10px}
+  .main-nav button{font-size:.72rem;padding:7px 8px}
+  .nameplate h1{font-size:1.5rem;letter-spacing:.11em}
+  .glace-panel{left:14px;padding:10px 14px 9px}
+  .project-row{grid-template-columns:1fr;gap:14px}
+  .project-row .thumb{max-width:320px}
+  .photo-grid,.film-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+  .doors{grid-template-columns:1fr;gap:26px;max-width:420px}
+  .seq-pair{grid-template-columns:1fr}
+  .fiche-row{grid-template-columns:1fr;gap:2px}
+  .press-item{grid-template-columns:1fr;gap:2px}
+  .step{grid-template-columns:44px 1fr;gap:16px}
+}
+</style>
+<script>document.documentElement.classList.add("rv");</script>
+</head>
+<body>
+
+<div class="sheet">
+
+  <nav class="main-nav" aria-label="Navigation principale">
+    <button type="button" data-go="bienvenue" class="active">Bienvenue</button>
+    <button type="button" data-go="projets">Projets</button>
+    <button type="button" data-go="photos">Photos</button>
+    <button type="button" data-go="presse">Dossier de presse</button>
+    <button type="button" data-go="contact">Contact</button>
+  </nav>
+
+  <!-- ============ BIENVENUE ============ -->
+  <main class="page active" id="page-bienvenue" data-page="bienvenue">
+
+    <!-- L'image d'abord : « Fleur Bleu », le stop motion, en boucle tout en haut.
+         C'est son rythme — la saccade image par image — qui donne la cadence
+         des apparitions sur tout le site. -->
+    <figure class="opening" data-slot="fleur-accueil">
+      <div class="framed">
+        <div class="hero-media">
+          <video src="assets-a/fleur-hero.mp4" poster="assets-a/img-04198a0baf4c.jpg" autoplay muted loop playsinline preload="auto" width="960" height="540" aria-label="Fleur Bleu — stop motion : une fleur bleue traversée par le feu, image par image"></video>
+          <img class="hero-frames" id="heroFrames" src="assets-b/img-b48ad20a1efb.jpg" alt="" aria-hidden="true" hidden />
+        </div>
+        <!-- L'unique panneau glacé du site : à cheval sur le bord bas de la vidéo -->
+        <div class="glace-panel">
+          <span class="gp-title">Fleur Bleu</span>
+        </div>
+      </div>
+      <figcaption class="caption">Fleur Bleu — stop motion</figcaption>
+    </figure>
+
+    <!-- La boucle décomposée : six photogrammes tirés du film, le contour
+         rouge avance de l'un à l'autre au pas du stop motion -->
+    <div class="filmstrip">
+      <div class="fs-track">
+        <figure class="on"><img src="assets-b/img-b48ad20a1efb.jpg" alt="Fleur Bleu — photogramme 1 : la rose approche, encore floue" width="480" height="270" /></figure>
+        <figure><img src="assets-a/img-19253271a1d9.jpg" alt="Fleur Bleu — photogramme 2 : la rose bleu-noir, de plus près" width="480" height="270" loading="lazy" /></figure>
+        <figure><img src="assets-a/img-0520f6c3a606.jpg" alt="Fleur Bleu — photogramme 3 : la rose, face à l'objectif" width="480" height="270" loading="lazy" /></figure>
+        <figure><img src="assets-b/img-a288a2381ba7.jpg" alt="Fleur Bleu — photogramme 4 : la rose bascule" width="480" height="270" loading="lazy" /></figure>
+        <figure><img src="assets-a/img-32d2841379e0.jpg" alt="Fleur Bleu — photogramme 5 : des braises rougeoient dans les pétales" width="480" height="270" loading="lazy" /></figure>
+        <figure><img src="assets-b/img-7ef56c219242.jpg" alt="Fleur Bleu — photogramme 6 : la rose, traversée d'éclats rouges" width="480" height="270" loading="lazy" /></figure>
+      </div>
+      <p class="caption">La boucle, photogramme par photogramme</p>
+    </div>
+
+    <!-- Le nom ensuite, comme une légende de galerie — une seule fois -->
+    <div class="nameplate">
+      <h1>Patrick Vachon</h1>
+      <p class="subtitle">artiste pluridisciplinaire</p>
+      <div class="rule" aria-hidden="true"></div>
+    </div>
+
+    <div class="prose bio">
+      <figure class="portrait-atelier">
+        <div class="framed">
+          <img src="assets-b/img-af1a630c8335.png" alt="Patrick Vachon, devant une de ses œuvres" width="626" height="355" />
+        </div>
+        <figcaption class="caption">Devant une de ses œuvres</figcaption>
+      </figure>
+      <h3>Notice biographique</h3>
+      <p>Patrick Vachon est un artiste pluridisciplinaire du Centre-du-Québec. Attiré très tôt par l'univers artistique, il explore d'abord la peinture à l'huile et l'aquarelle, puis la sculpture, la verrerie et l'artisanat.</p>
+      <p>Un emploi au Festival International de Musique Actuelle de Victoriaville fait naître une autre passion : la recherche musicale. Il repousse les limites de sa propre compréhension, rejette l'acquis et le traditionnel, et entre dans une longue phase de recherche et d'explorations.</p>
+      <p>Il s'exile quelques années pour étudier en art numérique à l'Université de Chicoutimi, où il travaillera aussi comme technicien de scène. Il revient ensuite s'établir à Inverness, dans le Centre-du-Québec, comme technicien à la Fonderie d'art d'Inverness. Au contact constant de la matière et du travail des autres, il précise ses envies de création et fait mûrir ses futurs projets.</p>
+      <h3>Démarche artistique</h3>
+      <h4>Axe 1 — Explorer et croiser</h4>
+      <p>Ma démarche repose sur l'exploration, le croisement des disciplines et le refus des frontières entre les médiums. Je refuse la conformité et le cloisonnement.</p>
+      <h4>Axe 2 — De la matière à la technologie</h4>
+      <p>Je passe de la matière à la technologie, du geste manuel au numérique. Je privilégie l'inusité et la présentation hybride, où l'image, le son et le texte se répondent. L'œuvre n'est pas fixée à un seul médium : chacun peut y entrer par celui qui l'interpelle le plus.</p>
+      <h4>Axe 3 — Transformer l'intérieur en matière à partager</h4>
+      <p>Mon processus part de ce qui m'habite, ce que je nomme mes tempêtes intérieures, pour le transformer en matière de communication. Mes cahots intérieurs trouvent écho dans l'ivresse que je tente de maîtriser, parfois à l'abri des regards, parfois au milieu de la foule.</p>
+      <h4>Axe 4 — Une création guidée par l'instinct</h4>
+      <p>Mon instinct, ma non-conformité et ma sensibilité guident le travail. Créer, c'est transformer ce qui m'habite en quelque chose de vivant, qui tour à tour percute et dérange, pour en partager une partie.</p>
+      <p>Aujourd'hui, je croise image, son, prose poétique et projections numériques pour créer des œuvres hybrides.</p>
+    </div>
+
+    <!-- Trois portes, une image chacune -->
+    <div class="doors">
+      <button type="button" class="door" data-go="projets">
+        <span class="framed"><img src="assets-b/img-d4a91aba2905.webp" alt="Pinceaux, tubes de peinture et palette d'artiste — illustration" loading="lazy" /></span>
+        <span class="door-label">Projets</span>
+      </button>
+      <button type="button" class="door" data-go="projet-3reg">
+        <span class="framed"><img src="assets-b/img-d684745ddf91.webp" alt="Caméra de cinéma ancienne sur trépied — illustration" loading="lazy" /></span>
+        <span class="door-label">Films</span>
+      </button>
+      <button type="button" class="door" data-go="photos">
+        <span class="framed"><img src="assets-b/img-b415b662da13.webp" alt="Appareil photo argentique — illustration" loading="lazy" /></span>
+        <span class="door-label">Photos</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- ============ PROJETS (liste) ============ -->
+  <main class="page" id="page-projets" data-page="projets">
+    <div class="page-head">
+      <h2>Projets</h2>
+      <p class="lead">Expositions, films, créations sonores et travail de la matière — un projet par page, comme toujours.</p>
+    </div>
+    <div class="project-list">
+      <button type="button" class="project-row" data-go="projet-prisme">
+        <span class="thumb"><img src="assets-b/img-9f914d15b8a7.jpg" alt="Voyage au coeur d'un prisme — lumière décomposée" loading="lazy" /></span>
+        <span>
+          <h3>Du propre au commun — Voyage au coeur d'un prisme</h3>
+          <p>Un faisceau de lumière blanche traverse un prisme et se décompose sous l'oeil de la caméra. Film, photographies et trame sonore.</p>
+          <span class="go">Voir le projet →</span>
+        </span>
+      </button>
+      <button type="button" class="project-row" data-go="projet-passe-present">
+        <span class="thumb"><img src="assets-a/img-717f7e1fc064.jpg" alt="ombre — estampe numérique, Le passer du présent au futur imparfait" loading="lazy" /></span>
+        <span>
+          <h3>Le passer du présent au futur imparfait</h3>
+          <span class="yr">Exposition — arts numériques</span>
+          <p>Des dessins laissés pour compte, revus par la moulinette informatique, mariés à un spectacle multimédia : L'expérience V.</p>
+          <span class="go">Voir le projet →</span>
+        </span>
+      </button>
+      <button type="button" class="project-row" data-go="projet-familia">
+        <span class="thumb"><img src="assets-a/img-3fd51a90560e.jpg" alt="DarkaMel — estampe numérique, La familia escondida" loading="lazy" /></span>
+        <span>
+          <h3>La familia escondida</h3>
+          <span class="yr">Exposition — nouveaux médias</span>
+          <p>Présentée à la galerie de l'École du Meuble et au Vieux St-Pierre. L'exposition qui a scellé mon attachement envers les nouveaux médias.</p>
+          <span class="go">Voir le projet →</span>
+        </span>
+      </button>
+      <button type="button" class="project-row" data-go="projet-3reg">
+        <span class="thumb"><img src="assets-a/img-06bb7caeda2b.jpg" alt="La vita verde — un pissenlit en pleine lumière" loading="lazy" /></span>
+        <span>
+          <h3>Films 3REG</h3>
+          <span class="yr">Chicoutimi</span>
+          <p>Une quinzaine de courts métrages expérimentaux sous contrainte, dont Erreur 404 et Croisière sur le Nihil.</p>
+          <span class="go">Voir le projet →</span>
+        </span>
+      </button>
+      <button type="button" class="project-row" data-go="projet-fonderie">
+        <span class="thumb thumb-empty">Fonderie<br />la cire perdue</span>
+        <span>
+          <h3>Fonderie — la cire perdue</h3>
+          <span class="yr">Inverness</span>
+          <p>Le cycle complet du bronze à la Fonderie d'art d'Inverness : cires, moules, coulée, patines.</p>
+          <span class="go">Voir le projet →</span>
+        </span>
+      </button>
+      <button type="button" class="project-row" data-go="projet-mosaiques">
+        <span class="thumb"><img src="assets-a/img-0122bd99cbba.jpg" alt="Miroir floral — mosaïque de céramique" loading="lazy" /></span>
+        <span>
+          <h3>Mosaïques</h3>
+          <span class="yr">Depuis les débuts — céramique</span>
+          <p>La mosaïque de céramique, matière palpable et adaptable à la troisième dimension : de nombreuses pièces fabriquées au fil des ans.</p>
+          <span class="go">Voir le projet →</span>
+        </span>
+      </button>
+      <button type="button" class="project-row" data-go="projet-audio">
+        <span class="thumb thumb-empty">Audio<br />Bandcamp</span>
+        <span>
+          <h3>Audio — Bandcamp</h3>
+          <span class="yr">52X et en solo</span>
+          <p>Quatre albums à écouter sur Bandcamp : Psyco beta, les deux versions de Voyage au coeur d'un prisme et L'affaire quelque chose, du groupe 52X.</p>
+          <span class="go">Voir le projet →</span>
+        </span>
+      </button>
+    </div>
+  </main>
+
+  <!-- ============ FICHE : PRISME ============ -->
+  <main class="page" id="page-projet-prisme" data-page="projet-prisme">
+    <div class="back-row"><button type="button" class="back-btn" data-go="projets">← Tous les projets</button></div>
+    <div class="page-head">
+      <h2>Du propre au commun — Voyage au coeur d'un prisme</h2>
+    </div>
+
+    <figure class="hero film">
+      <div class="framed">
+        <img src="assets-b/img-9f914d15b8a7.jpg" alt="Voyage au coeur d'un prisme — le faisceau décomposé" width="1400" height="788" />
+      </div>
+      <figcaption class="caption">Voyage au coeur d'un prisme — film</figcaption>
+    </figure>
+
+    <div class="media-block">
+      <h3>Le film — extrait</h3>
+      <span class="framed" style="display:block"><button type="button" class="yt-facade" data-yt="OeXuNozJD2E" data-title="Voyage au coeur d'un prisme — le film intégral — lecteur YouTube" aria-label="Lire la vidéo : Voyage au coeur d'un prisme — le film intégral"><img src="assets-b/img-f87d60dc06f3.jpg" alt="Voyage au coeur d'un prisme — le film intégral — photogramme du film" loading="lazy" /><span class="play" aria-hidden="true"><span class="play-btn"></span></span></button></span>
+      <p class="caption">Voyage au coeur d'un prisme — extrait du film</p>
+    </div>
+
+    <div class="fiche" aria-label="Fiche technique">
+      <div class="fiche-row"><div class="k">Format</div><div class="v">Film — image, photographies et trame sonore</div></div>
+      <div class="fiche-row"><div class="k">Contexte</div><div class="v">Du propre au commun</div></div>
+      <div class="fiche-row">
+        <div class="k">Écoute</div>
+        <div class="v">
+          <div class="fiche-audio">
+            <audio controls preload="metadata">
+              <source src="assets-b/video-5f89e35d4c09.mp4" type="audio/mp4" />
+              Votre navigateur ne peut pas lire ce fichier audio.
+            </audio>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose" style="margin-top:36px">
+      <p>Un projecteur, un prisme, une pièce noire — et le spectre qui s'étale lentement. Un faisceau de lumière blanche traverse le prisme et se décompose sous l'oeil de la caméra : la lumière filmée comme un matériau, avec ses poussières, ses hésitations et ses éclats.</p>
+    </div>
+
+    <div class="bandcamp-block">
+      <div class="text-rule" aria-hidden="true"></div>
+      <h3 style="font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);font-weight:500;margin-bottom:14px">La bande-son — Bandcamp</h3>
+      <p>La trame sonore du projet est parue en album, « Voyage au coeur d'un prisme » — à écouter ici même :</p>
+      <iframe class="bc-slim" title="Lecteur Bandcamp — Voyage au coeur d'un prisme, de Patrick Vachon" loading="lazy" style="border:0;width:100%;height:42px" src="https://bandcamp.com/EmbeddedPlayer/album=2873899297/size=small/bgcol=f7f7f5/linkcol=232323/transparent=true/"><a href="https://patrickvachon.bandcamp.com/album/voyage-au-coeur-dun-prisme-2" target="_blank" rel="noopener">Voyage au coeur d'un prisme — Patrick Vachon, sur Bandcamp</a></iframe>
+      <p style="margin-top:14px">Une version augmentée, <a href="https://patrickvachon.bandcamp.com/album/voyage-au-coeur-dun-prisme-texte" target="_blank" rel="noopener">« Voyage au coeur d'un prisme + texte »</a>, l'accompagne. Tous les albums : <button type="button" class="back-btn" data-go="projet-audio" style="font-size:.88rem;letter-spacing:.08em;text-transform:none;color:var(--ink2);text-decoration:underline">la section Audio</button>.</p>
+    </div>
+
+    <div class="gallery" data-gallery>
+      <div class="framed">
+        <div class="gallery-main">
+          <img class="on" src="assets-b/img-c9922f689cb9.jpg" alt="Voyage au coeur d'un prisme — image 1" loading="lazy" />
+          <img src="assets-b/img-ca0d2dfdac76.jpg" alt="Voyage au coeur d'un prisme — image 2" loading="lazy" />
+        </div>
+      </div>
+      <div class="gal-nav">
+        <button type="button" class="g-prev" aria-label="Image précédente">‹</button>
+        <span class="gal-count">1 / 2</span>
+        <button type="button" class="g-next" aria-label="Image suivante">›</button>
+      </div>
+      <div class="gal-thumbs">
+        <button type="button" class="on" data-gi="0" aria-label="Voir l'image 1"><img src="assets-b/img-c9922f689cb9.jpg" alt="" loading="lazy" /></button>
+        <button type="button" data-gi="1" aria-label="Voir l'image 2"><img src="assets-b/img-ca0d2dfdac76.jpg" alt="" loading="lazy" /></button>
+      </div>
+      <p class="caption">Voyage au coeur d'un prisme — photogrammes du film</p>
+    </div>
+
+    <div class="next-row">
+      <button type="button" data-go="projets"><span>Retour</span>Liste des projets</button>
+      <button type="button" data-go="projet-passe-present" style="text-align:right"><span>Projet suivant</span>Le passer du présent au futur imparfait →</button>
+    </div>
+  </main>
+
+  <!-- ============ FICHE : LE PASSER DU PRÉSENT ============ -->
+  <main class="page" id="page-projet-passe-present" data-page="projet-passe-present">
+    <div class="back-row"><button type="button" class="back-btn" data-go="projets">← Tous les projets</button></div>
+    <div class="page-head">
+      <h2>Le passer du présent au futur imparfait</h2>
+      <p class="dates">Exposition — arts numériques</p>
+    </div>
+
+    <div class="fiche" aria-label="Fiche technique" style="margin-top:0">
+      <div class="fiche-row"><div class="k">Type</div><div class="v">Exposition — arts numériques</div></div>
+      <div class="fiche-row"><div class="k">Procédé</div><div class="v">Dessins laissés pour compte, repris et transformés par ordinateur — impression numérique</div></div>
+      <div class="fiche-row"><div class="k">Ouverture</div><div class="v">Le vernissage accueille L'expérience V, spectacle multimédia créé pour l'occasion</div></div>
+      <div class="fiche-row"><div class="k">L'expérience V</div><div class="v">Spectacle multimédia à saveur «&nbsp;noise&nbsp;» de provenance acoustique, nappé de projections minimalistes</div></div>
+    </div>
+
+    <div class="prose" style="margin-top:36px">
+      <p>Un projet n'allant pas sans un autre et la technologie étant en constante progression, je me suis familiarisé avec les arts numériques afin de créer l'exposition Le passer du présent au futur imparfait dont le vernissage fut le lieu du spectacle le plus osé de ma création, L'expérience V.</p>
+      <p>Créées à partir de dessins laissés pour compte et revus par la moulinette informatique, les oeuvres se sont mariées à un spectacle multimédia à saveur «&nbsp;noise&nbsp;» de provenance acoustique, le tout nappé de projections minimalistes.</p>
+      <p>Le point de départ est donc le dessin — des pièces anciennes, mises de côté, que l'ordinateur reprend et transforme jusqu'à en faire des oeuvres nouvelles : le passé du dessin, passé au présent du numérique, projeté vers un futur imparfait. C'est cette exposition qui marque l'entrée des arts numériques dans la pratique, avant La familia escondida.</p>
+    </div>
+
+    <div class="expo-gallery" data-lightbox-grid>
+      <figure>
+        <button type="button" data-full="assets-a/img-5cb45850d62e.jpg" data-cap="Antonio">
+          <span class="framed"><img src="assets-b/img-bc50529b3d66.jpg" srcset="assets-b/img-bc50529b3d66.jpg 800w" sizes="(max-width:720px) 44vw, 280px" alt="Antonio — estampe numérique, Le passer du présent au futur imparfait" width="1600" height="1154" loading="lazy" /></span>
+        </button>
+        <figcaption>Antonio</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-a/img-351d0e99fb53.jpg" data-cap="Bande de clown">
+          <span class="framed"><img src="assets-a/img-6184b486fedf.jpg" srcset="assets-a/img-6184b486fedf.jpg 800w" sizes="(max-width:720px) 44vw, 280px" alt="Bande de clown — estampe numérique, Le passer du présent au futur imparfait" width="1600" height="1469" loading="lazy" /></span>
+        </button>
+        <figcaption>Bande de clown</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-b/img-d8f739d65321.jpg" data-cap="La tordue">
+          <span class="framed"><img src="assets-b/img-85231b607251.jpg" srcset="assets-b/img-85231b607251.jpg 800w" sizes="(max-width:720px) 44vw, 280px" alt="La tordue — estampe numérique, Le passer du présent au futur imparfait" width="1106" height="1600" loading="lazy" /></span>
+        </button>
+        <figcaption>La tordue</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-b/img-c40c6353a0f2.jpg" data-cap="Le Satire">
+          <span class="framed"><img src="assets-a/img-0d36084d20a8.jpg" srcset="assets-a/img-0d36084d20a8.jpg 800w" sizes="(max-width:720px) 44vw, 280px" alt="Le Satire — estampe numérique, Le passer du présent au futur imparfait" width="1178" height="1600" loading="lazy" /></span>
+        </button>
+        <figcaption>Le Satire</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-a/img-3ab38631cc0a.jpg" data-cap="Obsession">
+          <span class="framed"><img src="assets-b/img-bf8cb89c65c8.jpg" srcset="assets-b/img-bf8cb89c65c8.jpg 800w" sizes="(max-width:720px) 44vw, 280px" alt="Obsession — estampe numérique, Le passer du présent au futur imparfait" width="1600" height="977" loading="lazy" /></span>
+        </button>
+        <figcaption>Obsession</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-b/img-dfbe74376d28.jpg" data-cap="l'Opservateur">
+          <span class="framed"><img src="assets-b/img-a47d51ee23d7.jpg" srcset="assets-b/img-a47d51ee23d7.jpg 800w" sizes="(max-width:720px) 44vw, 280px" alt="l'Opservateur — estampe numérique, Le passer du présent au futur imparfait" width="1192" height="1600" loading="lazy" /></span>
+        </button>
+        <figcaption>l'Opservateur</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-b/img-cd07053078f3.jpg" data-cap="ombre">
+          <span class="framed"><img src="assets-a/img-717f7e1fc064.jpg" srcset="assets-a/img-717f7e1fc064.jpg 800w" sizes="(max-width:720px) 44vw, 280px" alt="ombre — estampe numérique, Le passer du présent au futur imparfait" width="1600" height="1276" loading="lazy" /></span>
+        </button>
+        <figcaption>ombre</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-a/img-3b87305c496a.jpg" data-cap="reflet">
+          <span class="framed"><img src="assets-b/img-e6d7ed7a24f3.jpg" srcset="assets-b/img-e6d7ed7a24f3.jpg 800w" sizes="(max-width:720px) 44vw, 280px" alt="reflet — estampe numérique, Le passer du présent au futur imparfait" width="1600" height="1154" loading="lazy" /></span>
+        </button>
+        <figcaption>reflet</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-b/img-f564ec6cdf3c.jpg" data-cap="sècherèsse">
+          <span class="framed"><img src="assets-a/img-4670c95464fe.jpg" srcset="assets-a/img-4670c95464fe.jpg 800w" sizes="(max-width:720px) 44vw, 280px" alt="sècherèsse — estampe numérique, Le passer du présent au futur imparfait" width="1600" height="1181" loading="lazy" /></span>
+        </button>
+        <figcaption>sècherèsse</figcaption>
+      </figure>
+    </div>
+
+    <div class="next-row">
+      <button type="button" data-go="projet-prisme"><span>Projet précédent</span>← Voyage au coeur d'un prisme</button>
+      <button type="button" data-go="projet-familia" style="text-align:right"><span>Projet suivant</span>La familia escondida →</button>
+    </div>
+  </main>
+
+  <!-- ============ FICHE : LA FAMILIA ESCONDIDA ============ -->
+  <main class="page" id="page-projet-familia" data-page="projet-familia">
+    <div class="back-row"><button type="button" class="back-btn" data-go="projets">← Tous les projets</button></div>
+    <div class="page-head">
+      <h2>La familia escondida</h2>
+      <p class="dates">Exposition — nouveaux médias</p>
+    </div>
+
+    <div class="fiche" aria-label="Fiche technique" style="margin-top:0">
+      <div class="fiche-row"><div class="k">Type</div><div class="v">Exposition — nouveaux médias</div></div>
+      <div class="fiche-row"><div class="k">Lieux</div><div class="v">Galerie de l'École du Meuble · Vieux St-Pierre — deux présentations</div></div>
+      <div class="fiche-row"><div class="k">Procédé</div><div class="v">Arts numériques, nouveaux médias</div></div>
+      <div class="fiche-row"><div class="k">Place dans le parcours</div><div class="v">Après Le passer du présent au futur imparfait — l'exposition qui a scellé l'attachement envers les nouveaux médias</div></div>
+    </div>
+
+    <div class="prose" style="margin-top:36px">
+      <p>Une autre exposition exploitant le numérique, La familia escondida, présentée à la galerie de l'École du Meuble et au Vieux St-Pierre, a scellé mon attachement envers les nouveaux médias.</p>
+      <p>«&nbsp;La famille cachée&nbsp;» : le titre dit le propos — ce que la famille tait, cache ou transmet sans le dire, repris par les moyens du numérique. Présentée dans deux lieux, l'exposition prolonge la recherche amorcée avec les dessins transformés par ordinateur et la pousse du côté des nouveaux médias.</p>
+      <p>Je travaille présentement à renouveler l'expérience du multimédia en intégrant la prose poétique à la musique et aux projections, cette fois-ci travaillées avec beaucoup plus de finesse et d'expérience.</p>
+    </div>
+
+    <div class="expo-gallery" data-lightbox-grid>
+      <figure>
+        <button type="button" data-full="assets-a/img-0a98bbd0ca90.jpg" data-cap="DarkaMel">
+          <span class="framed"><img src="assets-a/img-3fd51a90560e.jpg" srcset="assets-a/img-3fd51a90560e.jpg 800w" sizes="(max-width:720px) 44vw, 280px" alt="DarkaMel — estampe numérique, La familia escondida" width="1600" height="1149" loading="lazy" /></span>
+        </button>
+        <figcaption>DarkaMel</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-a/img-6e1cbd6f98a6.jpg" data-cap="Gille">
+          <span class="framed"><img src="assets-a/img-5a97923a8779.jpg" srcset="assets-a/img-5a97923a8779.jpg 800w" sizes="(max-width:720px) 44vw, 280px" alt="Gille — estampe numérique, La familia escondida" width="1470" height="1600" loading="lazy" /></span>
+        </button>
+        <figcaption>Gille</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-a/img-64a8af355c5f.jpg" data-cap="Sol">
+          <span class="framed"><img src="assets-b/img-b8937bb194c9.jpg" srcset="assets-b/img-b8937bb194c9.jpg 800w" sizes="(max-width:720px) 44vw, 280px" alt="Sol — estampe numérique, La familia escondida" width="1584" height="1600" loading="lazy" /></span>
+        </button>
+        <figcaption>Sol</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-b/img-c7a70fee6ad1.jpg" data-cap="Sophie 13 ans">
+          <span class="framed"><img src="assets-a/img-0d8464202169.jpg" srcset="assets-a/img-0d8464202169.jpg 800w" sizes="(max-width:720px) 44vw, 280px" alt="Sophie 13 ans — estampe numérique, La familia escondida" width="1600" height="1171" loading="lazy" /></span>
+        </button>
+        <figcaption>Sophie 13 ans</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-a/img-0269f65e1dab.jpg" data-cap="Ti-Ko">
+          <span class="framed"><img src="assets-a/img-77220ba9f6a2.jpg" srcset="assets-a/img-77220ba9f6a2.jpg 800w" sizes="(max-width:720px) 44vw, 280px" alt="Ti-Ko — estampe numérique, La familia escondida" width="1600" height="1012" loading="lazy" /></span>
+        </button>
+        <figcaption>Ti-Ko</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-b/img-9d9a14014714.jpg" data-cap="Ti-Lou">
+          <span class="framed"><img src="assets-b/img-f2fb56cda70d.jpg" srcset="assets-b/img-f2fb56cda70d.jpg 800w" sizes="(max-width:720px) 44vw, 280px" alt="Ti-Lou — estampe numérique, La familia escondida" width="1381" height="1600" loading="lazy" /></span>
+        </button>
+        <figcaption>Ti-Lou</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-b/img-c7e7f1fc7668.jpg" data-cap="coiffe">
+          <span class="framed"><img src="assets-b/img-fdf317b855b3.jpg" srcset="assets-b/img-fdf317b855b3.jpg 800w" sizes="(max-width:720px) 44vw, 280px" alt="coiffe — estampe numérique, La familia escondida" width="1250" height="1600" loading="lazy" /></span>
+        </button>
+        <figcaption>coiffe</figcaption>
+      </figure>
+    </div>
+
+    <div class="next-row">
+      <button type="button" data-go="projet-passe-present"><span>Projet précédent</span>← Le passer du présent au futur imparfait</button>
+      <button type="button" data-go="projet-3reg" style="text-align:right"><span>Projet suivant</span>Films →</button>
+    </div>
+  </main>
+
+  <!-- ============ FICHE : JANINE (film) ============ -->
+  <main class="page" id="page-projet-janine" data-page="projet-janine">
+    <div class="back-row"><button type="button" class="back-btn" data-go="projet-3reg">← Films</button></div>
+    <div class="page-head">
+      <h2>Janine</h2>
+      <p class="dates">Film</p>
+    </div>
+
+    <figure class="hero film">
+      <div class="framed">
+        <img src="assets-a/img-08519564c011.jpg" alt="Janine — photogramme du film : un anneau de lumière dans le noir" width="560" height="315" loading="lazy" />
+      </div>
+      <figcaption class="caption">Janine — film</figcaption>
+    </figure>
+
+    <div class="fiche" aria-label="Fiche technique">
+      <div class="fiche-row"><div class="k">Format</div><div class="v">Film — portrait en enregistrements</div></div>
+    </div>
+
+    <div class="prose" style="margin-top:36px">
+      <p>Janine vit d'abord par le son : des enregistrements conservés en haute qualité, montés comme un portrait. Des voix, des pièces d'atelier et des silences qui racontent quelqu'un.</p>
+    </div>
+
+    <div class="next-row">
+      <button type="button" data-go="projet-3reg"><span>Retour</span>← Films</button>
+      <button type="button" data-go="projet-fonderie" style="text-align:right"><span>Projet suivant</span>Fonderie — la cire perdue →</button>
+    </div>
+  </main>
+
+  <!-- ============ FICHE : FILMS — index 3REG puis Autres films ============ -->
+  <main class="page" id="page-projet-3reg" data-page="projet-3reg">
+    <div class="back-row"><button type="button" class="back-btn" data-go="projets">← Tous les projets</button></div>
+    <div class="page-head">
+      <h2>Films</h2>
+      <p class="dates">3REG — et les autres films</p>
+    </div>
+
+    <div class="fiche" aria-label="Fiche du collectif" style="margin-top:0">
+      <div class="fiche-row"><div class="k">Lieu</div><div class="v">Chicoutimi</div></div>
+      <div class="fiche-row"><div class="k">Forme</div><div class="v">Courts métrages expérimentaux sous contrainte — thème imposé, règles de jeu</div></div>
+      <div class="fiche-row"><div class="k">Collaborations</div><div class="v">Dominique Dumais · scénario de Marijo Brisette (Erreur 404) · voix d'Étienne Provencher-Rousseau (Croisière sur le Nihil)</div></div>
+    </div>
+
+    <div class="prose" style="margin-top:36px">
+      <p>Ma période la plus fertile : avec le collectif 3REG, à Chicoutimi, nous nous donnions des règles de jeu strictes et un thème tiré au sort — une quinzaine de courts métrages expérimentaux en sont sortis, en collaboration notamment avec Dominique Dumais.</p>
+      <p>Croisière sur le Nihil (thème imposé : le nihilisme; voix d'Étienne Provencher-Rousseau) et Erreur 404 (scénario de Marijo Brisette) comptent parmi les pièces marquantes du cycle. Les films qui ont un lecteur se regardent sur place; les autres sont présentés par un photogramme tiré du film terminé.</p>
+    </div>
+
+    <div class="section-band">
+      <h3>3REG</h3>
+      <p>Le collectif de Chicoutimi — les courts métrages sous contrainte.</p>
+    </div>
+
+    <div class="film-list" data-lightbox-grid>
+      <figure class="film-card">
+        <span class="framed"><button type="button" class="yt-facade" data-yt="hq-WEq2nsTU" data-title="Avril — lecteur YouTube" aria-label="Lire la vidéo : Avril"><img src="assets-b/img-899ce8986163.jpg" alt="Avril — photogramme du film" loading="lazy" /><span class="play" aria-hidden="true"><span class="play-btn"></span></span></button></span>
+        <figcaption>Avril — 3REG, court métrage · 4:06</figcaption>
+      </figure>
+      <figure class="film-card">
+        <span class="framed"><button type="button" class="yt-facade" data-yt="lnyDeHaphNk" data-title="Erreur 404 — lecteur YouTube" aria-label="Lire la vidéo : Erreur 404"><img src="assets-b/img-ede7c96fdf17.jpg" alt="Erreur 404 — photogramme du film" loading="lazy" /><span class="play" aria-hidden="true"><span class="play-btn"></span></span></button></span>
+        <figcaption>Erreur 404 — 3REG, thème "Internet" · 4:41</figcaption>
+      </figure>
+      <figure class="film-card">
+        <span class="framed"><button type="button" class="yt-facade" data-yt="sh2UjlIQjPo" data-title="Croisière sur le Nihil — lecteur YouTube" aria-label="Lire la vidéo : Croisière sur le Nihil"><img src="assets-a/img-4b16bbffe392.jpg" alt="Croisière sur le Nihil — photogramme du film" loading="lazy" /><span class="play" aria-hidden="true"><span class="play-btn"></span></span></button></span>
+        <figcaption>Croisière sur le Nihil — 3REG, thème "Nihilisme" · voix d'Étienne Provencher-Rousseau · 4:16</figcaption>
+      </figure>
+      <figure class="film-card">
+        <span class="framed"><button type="button" class="yt-facade" data-yt="LCo8DhIMtnU" data-title="The chalenge — lecteur YouTube" aria-label="Lire la vidéo : The chalenge"><img src="assets-a/img-1820f94c0d1e.jpg" alt="The chalenge — photogramme du film" loading="lazy" /><span class="play" aria-hidden="true"><span class="play-btn"></span></span></button></span>
+        <figcaption>The chalenge — 3REG, thème "Duel" · 4:26</figcaption>
+      </figure>
+      <figure class="film-card">
+        <span class="framed"><button type="button" class="yt-facade" data-yt="sONvGlNDIUg" data-title="Bob — lecteur YouTube" aria-label="Lire la vidéo : Bob"><img src="assets-a/img-2cec84ee5a99.jpg" alt="Bob — photogramme du film" loading="lazy" /><span class="play" aria-hidden="true"><span class="play-btn"></span></span></button></span>
+        <figcaption>Bob — 3REG, thème "Soif" · 5:01</figcaption>
+      </figure>
+      <figure class="film-card">
+        <span class="framed"><button type="button" class="yt-facade" data-yt="pCP7lj6Vk-4" data-title="Indentro — lecteur YouTube" aria-label="Lire la vidéo : Indentro"><img src="assets-b/img-fa87932d79ba.jpg" alt="Indentro — photogramme du film" loading="lazy" /><span class="play" aria-hidden="true"><span class="play-btn"></span></span></button></span>
+        <figcaption>Indentro — 3REG, thème "Transparence" · 2:42</figcaption>
+      </figure>
+      <figure class="film-card">
+        <span class="framed"><button type="button" class="yt-facade" data-yt="na77NlF-vfs" data-title="La vita verde — lecteur YouTube" aria-label="Lire la vidéo : La vita verde"><img src="assets-b/img-c2ae398bc175.jpg" alt="La vita verde — photogramme du film" loading="lazy" /><span class="play" aria-hidden="true"><span class="play-btn"></span></span></button></span>
+        <figcaption>La vita verde — 3REG, thème "couleur" · 3:05</figcaption>
+      </figure>
+      <figure class="film-card">
+        <span class="framed"><button type="button" class="yt-facade" data-yt="cnnbxZh66bg" data-title="Avant-Goût — lecteur YouTube" aria-label="Lire la vidéo : Avant-Goût"><img src="assets-a/img-2d22de140a09.jpg" alt="Avant-Goût — photogramme du film" loading="lazy" /><span class="play" aria-hidden="true"><span class="play-btn"></span></span></button></span>
+        <figcaption>Avant-Goût — 3REG, thème "Avant-Goût" · 1:34</figcaption>
+      </figure>
+      <figure class="film-card">
+        <span class="framed"><button type="button" class="yt-facade" data-yt="cKVErFSzIqY" data-title="Inclinaison — lecteur YouTube" aria-label="Lire la vidéo : Inclinaison"><img src="assets-a/img-161a73e7d052.jpg" alt="Inclinaison — photogramme du film" loading="lazy" /><span class="play" aria-hidden="true"><span class="play-btn"></span></span></button></span>
+        <figcaption>Inclinaison — 3REG, court métrage · 1:45</figcaption>
+      </figure>
+      <figure class="film-card">
+        <span class="framed"><button type="button" class="yt-facade" data-yt="ao6OdBrLzPo" data-title="Cthulhu cru — lecteur YouTube" aria-label="Lire la vidéo : Cthulhu cru"><img src="assets-a/img-0a9e8e692369.jpg" alt="Cthulhu cru — photogramme du film" loading="lazy" /><span class="play" aria-hidden="true"><span class="play-btn"></span></span></button></span>
+        <figcaption>Cthulhu cru — 3REG, court métrage · 2:42</figcaption>
+      </figure>
+      <figure class="film-card">
+        <span class="framed"><button type="button" class="yt-facade" data-yt="V54dQ975Rf8" data-title="David E. — lecteur YouTube" aria-label="Lire la vidéo : David E."><img src="assets-b/img-cd360c082915.jpg" alt="David E. — photogramme du film" loading="lazy" /><span class="play" aria-hidden="true"><span class="play-btn"></span></span></button></span>
+        <figcaption>David E. — 3REG, court métrage · 3:51</figcaption>
+      </figure>
+      <figure class="film-card">
+        <span class="framed"><button type="button" class="yt-facade" data-yt="12KhBqdJBmI" data-title="Seize — lecteur YouTube" aria-label="Lire la vidéo : Seize"><img src="assets-a/img-5bef0c192f90.jpg" alt="Seize — photogramme du film" loading="lazy" /><span class="play" aria-hidden="true"><span class="play-btn"></span></span></button></span>
+        <figcaption>Seize — 3REG, thème "15" · 4:34</figcaption>
+      </figure>
+      <figure class="film-card">
+        <button type="button" class="still-btn" data-full="assets-b/img-90a4c431d819.jpg" data-cap="Organique — 3REG, court métrage">
+          <span class="framed"><img class="still-img" src="assets-b/img-90a4c431d819.jpg" alt="Organique — photogramme du film" loading="lazy" /></span>
+        </button>
+        <figcaption>Organique — 3REG, court métrage</figcaption>
+      </figure>
+      <figure class="film-card">
+        <button type="button" class="still-btn" data-full="assets-b/img-f2bb37c31124.jpg" data-cap="Blip Bloup — 3REG, court métrage">
+          <span class="framed"><img class="still-img" src="assets-b/img-f2bb37c31124.jpg" alt="Blip Bloup — photogramme du film" loading="lazy" /></span>
+        </button>
+        <figcaption>Blip Bloup — 3REG, court métrage</figcaption>
+      </figure>
+      <figure class="film-card">
+        <button type="button" class="still-btn" data-full="assets-b/img-db9c3b50fbcc.jpg" data-cap="La Boucle — 3REG, court métrage">
+          <span class="framed"><img class="still-img" src="assets-b/img-db9c3b50fbcc.jpg" alt="La Boucle — photogramme du film" loading="lazy" /></span>
+        </button>
+        <figcaption>La Boucle — 3REG, court métrage</figcaption>
+      </figure>
+      <figure class="film-card">
+        <button type="button" class="still-btn" data-full="assets-a/img-3ecd961055b8.jpg" data-cap="La manne — 3REG, court métrage">
+          <span class="framed"><img class="still-img" src="assets-a/img-3ecd961055b8.jpg" alt="La manne — photogramme du film" loading="lazy" /></span>
+        </button>
+        <figcaption>La manne — 3REG, court métrage</figcaption>
+      </figure>
+      <figure class="film-card">
+        <button type="button" class="still-btn" data-full="assets-a/img-094caefd1177.jpg" data-cap="La traverssée — 3REG, court métrage">
+          <span class="framed"><img class="still-img" src="assets-a/img-094caefd1177.jpg" alt="La traverssée — photogramme du film" loading="lazy" /></span>
+        </button>
+        <figcaption>La traverssée — 3REG, court métrage</figcaption>
+      </figure>
+      <figure class="film-card">
+        <button type="button" class="still-btn" data-full="assets-b/img-f5f4d5fc976c.jpg" data-cap="Demain est une autre journée — 3REG, court métrage">
+          <span class="framed"><img class="still-img" src="assets-b/img-f5f4d5fc976c.jpg" alt="Demain est une autre journée — photogramme du film" loading="lazy" /></span>
+        </button>
+        <figcaption>Demain est une autre journée — 3REG, court métrage</figcaption>
+      </figure>
+      <figure class="film-card">
+        <button type="button" class="still-btn" data-full="assets-b/img-a83a8497caa1.jpg" data-cap="Le 6ième jour — 3REG, court métrage">
+          <span class="framed"><img class="still-img" src="assets-b/img-a83a8497caa1.jpg" alt="Le 6ième jour — photogramme du film" loading="lazy" /></span>
+        </button>
+        <figcaption>Le 6ième jour — 3REG, court métrage</figcaption>
+      </figure>
+      <figure class="film-card">
+        <button type="button" class="still-btn" data-full="assets-b/img-ba4af7df2d51.jpg" data-cap="Contre-Impro — 3REG, court métrage">
+          <span class="framed"><img class="still-img" src="assets-b/img-ba4af7df2d51.jpg" alt="Contre-Impro — photogramme du film" loading="lazy" /></span>
+        </button>
+        <figcaption>Contre-Impro — 3REG, court métrage</figcaption>
+      </figure>
+      <figure class="film-card">
+        <span class="framed"><span class="title-card"><span><span class="tc-title">Duel</span><span class="tc-sub">3REG · Chicoutimi</span></span></span></span>
+        <figcaption>Duel — 3REG, court métrage</figcaption>
+      </figure>
+      <figure class="film-card">
+        <span class="framed"><span class="title-card"><span><span class="tc-title">Chien</span><span class="tc-sub">3REG · Chicoutimi</span></span></span></span>
+        <figcaption>Chien — 3REG, court métrage</figcaption>
+      </figure>
+    </div>
+
+    <div class="section-band">
+      <h3>Autres films</h3>
+      <p>Hors du cycle 3REG — dont Voyage au coeur d'un prisme, qui a aussi <button type="button" class="back-btn" data-go="projet-prisme" style="font-size:.92rem;letter-spacing:.04em;text-transform:none;color:var(--ink2);text-decoration:underline">sa page de projet</button>.</p>
+    </div>
+
+    <div class="film-list">
+      <figure class="film-card">
+        <span class="framed"><button type="button" class="yt-facade" data-yt="qHd7OP_EPdc" data-title="Tam-Tams Jam — lecteur YouTube" aria-label="Lire la vidéo : Tam-Tams Jam"><img src="assets-a/img-0dd93f0efef4.jpg" alt="Tam-Tams Jam — photogramme du film" loading="lazy" /><span class="play" aria-hidden="true"><span class="play-btn"></span></span></button></span>
+        <figcaption>Tam-Tams Jam — court métrage · 1:15</figcaption>
+      </figure>
+      <figure class="film-card">
+        <span class="framed"><button type="button" class="yt-facade" data-yt="i3_kXtgL_W0" data-title="Passion Elle — lecteur YouTube" aria-label="Lire la vidéo : Passion Elle"><img src="assets-b/img-85af1cb0d936.jpg" alt="Passion Elle — photogramme du film" loading="lazy" /><span class="play" aria-hidden="true"><span class="play-btn"></span></span></button></span>
+        <figcaption>Passion Elle — 3:34</figcaption>
+      </figure>
+      <figure class="film-card">
+        <span class="framed"><button type="button" class="yt-facade" data-yt="OeXuNozJD2E" data-title="Voyage au coeur d'un prisme — le film intégral — lecteur YouTube" aria-label="Lire la vidéo : Voyage au coeur d'un prisme — le film intégral"><img src="assets-b/img-f87d60dc06f3.jpg" alt="Voyage au coeur d'un prisme — le film intégral — photogramme du film" loading="lazy" /><span class="play" aria-hidden="true"><span class="play-btn"></span></span></button></span>
+        <figcaption>Voyage au coeur d'un prisme — le film intégral · 18:16</figcaption>
+      </figure>
+      <figure class="film-card">
+        <span class="framed"><button type="button" class="yt-facade" data-yt="dzOWZY7FCI8" data-title="Voyage au coeur d'un prisme — visite GRAVE — lecteur YouTube" aria-label="Lire la vidéo : Voyage au coeur d'un prisme — visite GRAVE"><img src="assets-b/img-9f914d15b8a7.jpg" alt="Voyage au coeur d'un prisme — visite GRAVE — photogramme du film" loading="lazy" /><span class="play" aria-hidden="true"><span class="play-btn"></span></span></button></span>
+        <figcaption>Voyage au coeur d'un prisme — visite GRAVE · 0:51</figcaption>
+      </figure>
+      <figure class="film-card">
+        <button type="button" class="still-btn" data-go="projet-janine" aria-label="Voir la fiche du film : Janine">
+          <span class="framed"><img class="still-img" src="assets-a/img-08519564c011.jpg" alt="Janine — photogramme du film : un anneau de lumière dans le noir" loading="lazy" /></span>
+        </button>
+        <figcaption>Janine — film</figcaption>
+      </figure>
+    </div>
+
+    <div class="next-row">
+      <button type="button" data-go="projet-familia"><span>Projet précédent</span>← La familia escondida</button>
+      <button type="button" data-go="projet-fonderie" style="text-align:right"><span>Projet suivant</span>Fonderie — la cire perdue →</button>
+    </div>
+  </main>
+
+  <!-- ============ FICHE : FONDERIE — le processus ============ -->
+  <main class="page" id="page-projet-fonderie" data-page="projet-fonderie">
+    <div class="back-row"><button type="button" class="back-btn" data-go="projets">← Tous les projets</button></div>
+    <div class="page-head">
+      <h2>Fonderie — la cire perdue</h2>
+      <p class="dates">Inverness</p>
+    </div>
+
+    <div class="fiche" aria-label="Fiche technique" style="margin-top:0">
+      <div class="fiche-row"><div class="k">Procédé</div><div class="v">Bronze, fonte à la cire perdue</div></div>
+      <div class="fiche-row"><div class="k">Lieu</div><div class="v">Fonderie d'art d'Inverness</div></div>
+    </div>
+
+    <div class="prose" style="margin-top:36px">
+      <p>À la Fonderie d'art d'Inverness, je travaille chaque étape de la fonte à la cire perdue, au service des oeuvres d'autres artistes. C'est une école de matière qui transforme mes propres créations : patience, précision, respect du feu. Le processus, en cinq temps :</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>Modelage</h3>
+          <p>L'oeuvre prend forme dans la matière molle — le modèle d'origine, façonné à la main, dont tout le reste découlera.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div>
+          <h3>Moule</h3>
+          <p>Le modèle est pris dans un moule qui en garde l'empreinte exacte, en négatif — la mémoire de la forme.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>Cire</h3>
+          <p>La cire est coulée dans le moule, puis retouchée à la main : c'est cette copie de cire, fragile et précise, qui deviendra le bronze.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <div>
+          <h3>Coulée</h3>
+          <p>La cire fond et s'évacue — elle est « perdue » — et le bronze en fusion prend sa place dans le moule réfractaire.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">5</div>
+        <div>
+          <h3>Patine</h3>
+          <p>La pièce démoulée est finie, puis patinée : les produits et la chaleur donnent au bronze sa couleur finale, du brun profond au vert-de-gris.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="next-row">
+      <button type="button" data-go="projet-3reg"><span>Projet précédent</span>← Films 3REG</button>
+      <button type="button" data-go="photos" style="text-align:right"><span>À voir aussi</span>Photos →</button>
+    </div>
+  </main>
+
+  <!-- ============ FICHE : MOSAÏQUES ============ -->
+  <main class="page" id="page-projet-mosaiques" data-page="projet-mosaiques">
+    <div class="back-row"><button type="button" class="back-btn" data-go="projets">← Tous les projets</button></div>
+    <div class="page-head">
+      <h2>Mosaïques</h2>
+      <p class="dates">Céramique — au fil des ans</p>
+    </div>
+
+    <figure class="hero">
+      <div class="framed">
+        <img src="assets-a/img-0122bd99cbba.jpg" srcset="assets-a/img-0122bd99cbba.jpg 800w" sizes="(max-width:720px) 92vw, 880px" alt="Miroir floral — miroir en mosaïque de céramique aux pétales blancs" width="1600" height="1066" loading="lazy" />
+      </div>
+      <figcaption class="caption">Miroir floral — mosaïque</figcaption>
+    </figure>
+
+    <div class="prose" style="margin-top:36px">
+      <p>Patrick a fabriqué de nombreuses mosaïques au fil des ans. La céramique — inspirée de Gaudi — lui a permis de travailler une matière palpable, facilement adaptable à la troisième dimension : fenêtres, surfaces et objets se couvrent de tesselles patiemment assemblées.</p>
+      <p>C'est le médium des débuts : déçu par les médiums en deux dimensions — peinture à l'huile, aquarelle —, il se tourne vers la sculpture, la verrerie et l'artisanat avant de jeter son dévolu sur la mosaïque de céramique, la matière qu'on peut modeler, courber et faire passer en trois dimensions.</p>
+      <p>Le miroir floral ci-dessus est la pièce maîtresse de la série. On le retrouve en atelier ci-dessous — c'est dans son reflet que Patrick se photographie au travail.</p>
+    </div>
+
+    <div class="mosa-gallery" data-lightbox-grid>
+      <figure>
+        <button type="button" data-full="assets-a/img-472fb0368bc2.jpg" data-cap="Fenêtre fleurale — mosaïque">
+          <span class="framed"><img src="assets-a/img-103a0257707a.jpg" srcset="assets-a/img-103a0257707a.jpg 800w" sizes="(max-width:720px) 92vw, 880px" alt="Fenêtre fleurale — mosaïque de céramique rétroéclairée, motifs de fleurs" width="1600" height="1066" loading="lazy" /></span>
+        </button>
+        <figcaption class="caption">Fenêtre fleurale — mosaïque</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-b/img-fe200ba056f3.jpg" data-cap="Le miroir floral en atelier — mosaïque">
+          <span class="framed"><img src="assets-a/img-7c3fa928de56.jpg" srcset="assets-a/img-7c3fa928de56.jpg 800w" sizes="(max-width:720px) 92vw, 880px" alt="Le miroir floral en atelier — Patrick Vachon photographié dans le reflet du miroir central" width="1600" height="1066" loading="lazy" /></span>
+        </button>
+        <figcaption class="caption">Le miroir floral en atelier — mosaïque</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-b/img-87e61466617d.jpg" data-cap="Rosé Mignon — enseigne en mosaïque">
+          <span class="framed"><img src="assets-b/img-a27fb4058f54.jpg" srcset="assets-b/img-a27fb4058f54.jpg 800w" sizes="(max-width:720px) 92vw, 880px" alt="Rosé Mignon — enseigne ovale en mosaïque : une vache au centre, des fleurs dans le coin" width="1600" height="791" loading="lazy" /></span>
+        </button>
+        <figcaption class="caption">Rosé Mignon — enseigne en mosaïque</figcaption>
+      </figure>
+      <figure class="narrow">
+        <button type="button" data-full="assets-b/img-f139bb691766.jpg" data-cap="Premières pièces — rétrospective">
+          <span class="framed"><img src="assets-b/img-c3c28f78a0b4.jpg" alt="Premières pièces — triptyque d'archive : un miroir rond, une pièce celtique, Patrick Vachon à son kiosque" width="716" height="1600" loading="lazy" /></span>
+        </button>
+        <figcaption class="caption">Premières pièces — rétrospective</figcaption>
+      </figure>
+    </div>
+
+    <div class="next-row">
+      <button type="button" data-go="projets"><span>Retour</span>Liste des projets</button>
+      <button type="button" data-go="projet-audio" style="text-align:right"><span>À écouter aussi</span>Audio — Bandcamp →</button>
+    </div>
+  </main>
+
+  <!-- ============ FICHE : AUDIO — BANDCAMP ============ -->
+  <main class="page" id="page-projet-audio" data-page="projet-audio">
+    <div class="back-row"><button type="button" class="back-btn" data-go="projets">← Tous les projets</button></div>
+    <div class="page-head">
+      <h2>Audio — Bandcamp</h2>
+      <p class="dates">À écouter sur Bandcamp</p>
+    </div>
+
+    <div class="prose">
+      <p>La recherche musicale tient une place centrale dans le parcours : quatre albums sont publiés sur la page Bandcamp de Patrick — <a href="https://patrickvachon.bandcamp.com" target="_blank" rel="noopener">patrickvachon.bandcamp.com</a> — du groupe 52X aux bandes-son de ses projets d'exposition.</p>
+    </div>
+
+    <div class="album-list" style="margin-top:34px">
+      <div class="album-row">
+        <span class="a-name">Psyco beta</span>
+        <a class="a-link" href="https://patrickvachon.bandcamp.com/album/psyco-beta" target="_blank" rel="noopener">Écouter →</a>
+        <span class="a-meta">Patrick Vachon et Daniel Antoine Lambert</span>
+      </div>
+      <div class="album-row">
+        <span class="a-name">Voyage au coeur d'un prisme</span>
+        <a class="a-link" href="https://patrickvachon.bandcamp.com/album/voyage-au-coeur-dun-prisme-2" target="_blank" rel="noopener">Écouter →</a>
+        <span class="a-meta">La bande-son du projet <button type="button" class="back-btn" data-go="projet-prisme" style="font-size:.9rem;letter-spacing:.02em;text-transform:none;color:var(--ink2);text-decoration:underline">Voyage au coeur d'un prisme</button></span>
+      </div>
+      <div class="album-row">
+        <span class="a-name">Voyage au coeur d'un prisme + texte</span>
+        <a class="a-link" href="https://patrickvachon.bandcamp.com/album/voyage-au-coeur-dun-prisme-texte" target="_blank" rel="noopener">Écouter →</a>
+        <span class="a-meta">La bande-son augmentée de textes</span>
+      </div>
+      <div class="album-row">
+        <span class="a-name">L'affaire quelque chose</span>
+        <a class="a-link" href="https://patrickvachon.bandcamp.com/album/laffaire-quelque-chose" target="_blank" rel="noopener">Écouter →</a>
+        <span class="a-meta">52X — Patrick Vachon, Julie Morin, Martin LeBlanc et Cédric Allard. Le lancement de l'album raconté dans le <button type="button" class="back-btn" data-go="presse" style="font-size:.9rem;letter-spacing:.02em;text-transform:none;color:var(--ink2);text-decoration:underline">Dossier de presse</button>.</span>
+      </div>
+    </div>
+
+    <div class="next-row">
+      <button type="button" data-go="projet-mosaiques"><span>Projet précédent</span>← Mosaïques</button>
+      <button type="button" data-go="presse" style="text-align:right"><span>À lire aussi</span>Dossier de presse →</button>
+    </div>
+  </main>
+
+  <!-- ============ PHOTOS ============ -->
+  <main class="page" id="page-photos" data-page="photos">
+    <div class="page-head">
+      <h2>Photos</h2>
+      <p class="lead">Dix-huit photographies — des personnages, des lieux, de la matière. Cliquez une image pour la voir en plein écran, entière, sans recadrage — les flèches passent d'une photo à l'autre sans refermer.</p>
+    </div>
+    <div data-lightbox-grid>
+      <figure class="photo-feature" style="max-width:720px">
+        <button type="button" data-full="assets-a/img-1c858debfd80.jpg" data-cap="Visage dans la lumière">
+          <span class="framed"><img src="assets-b/img-f6df4f9276cc.jpg" alt="Un visage flou, traversé de traînées de lumière orange" width="500" height="333" style="aspect-ratio:3/2" /></span>
+        </button>
+        <figcaption>Visage dans la lumière</figcaption>
+      </figure>
+      <div class="photo-grid">
+      <figure>
+        <button type="button" data-full="assets-b/img-e5ce4dbc998d.jpg" data-cap="Portrait fantôme">
+          <span class="framed"><img src="assets-b/img-84ec9cbb01eb.jpg" srcset="assets-b/img-84ec9cbb01eb.jpg 500w" sizes="(max-width:720px) 44vw, 280px" alt="Un visage de femme surexposé, presque effacé par la lumière blanche" width="500" height="323" loading="lazy" /></span>
+        </button>
+        <figcaption>Portrait fantôme</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-b/img-b4dd7600acaa.jpg" data-cap="Les larmes">
+          <span class="framed"><img src="assets-a/img-16474244269d.jpg" srcset="assets-a/img-16474244269d.jpg 500w" sizes="(max-width:720px) 44vw, 280px" alt="Une petite fille aux yeux pleins de larmes, en gros plan" width="500" height="333" loading="lazy" /></span>
+        </button>
+        <figcaption>Les larmes</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-b/img-d6d50186f8ac.jpg" data-cap="Light painting — les lunettes">
+          <span class="framed"><img src="assets-b/img-fee800043719.jpg" srcset="assets-b/img-fee800043719.jpg 500w" sizes="(max-width:720px) 44vw, 280px" alt="Un homme aux lunettes entouré de traînées de lumière blanche, dans le noir" width="500" height="332" loading="lazy" /></span>
+        </button>
+        <figcaption>Light painting — les lunettes</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-b/img-d6500d6b7349.jpg" data-cap="Le chien, lumière dorée">
+          <span class="framed"><img src="assets-a/img-32c19eb087e6.jpg" srcset="assets-a/img-32c19eb087e6.jpg 500w" sizes="(max-width:720px) 44vw, 280px" alt="Un chien au pelage doré, couché dans une lumière chaude" width="500" height="333" loading="lazy" /></span>
+        </button>
+        <figcaption>Le chien, lumière dorée</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-b/img-c84b47653e6a.jpg" data-cap="La coulée — fonderie">
+          <span class="framed"><img src="assets-a/img-2e81f534b243.jpg" srcset="assets-a/img-2e81f534b243.jpg 500w" sizes="(max-width:720px) 44vw, 280px" alt="Deux fondeurs en tenue aluminisée versent le métal en fusion" width="500" height="333" loading="lazy" /></span>
+        </button>
+        <figcaption>La coulée — fonderie</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-a/img-38733a6da010.jpg" data-cap="L'établi">
+          <span class="framed"><img src="assets-a/img-1b52e0fcd11a.jpg" srcset="assets-a/img-1b52e0fcd11a.jpg 500w" sizes="(max-width:720px) 44vw, 280px" alt="Un établi d'atelier encombré d'outils, un verre de vin au premier plan" width="500" height="333" loading="lazy" /></span>
+        </button>
+        <figcaption>L'établi</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-a/img-3ea62dd44747.jpg" data-cap="Légumineuses">
+          <span class="framed"><img src="assets-a/img-6a9675dc5eee.jpg" srcset="assets-a/img-6a9675dc5eee.jpg 500w" sizes="(max-width:720px) 44vw, 280px" alt="Des gousses et des fèves colorées, vues de près" width="500" height="333" loading="lazy" /></span>
+        </button>
+        <figcaption>Légumineuses</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-a/img-2c1a135dcc88.jpg" data-cap="Plumes">
+          <span class="framed"><img src="assets-a/img-358dfe889826.jpg" srcset="assets-a/img-358dfe889826.jpg 500w" sizes="(max-width:720px) 44vw, 280px" alt="Des plumes grises et blanches, en douceur" width="500" height="333" loading="lazy" /></span>
+        </button>
+        <figcaption>Plumes</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-a/img-0744e36e00db.jpg" data-cap="Branches de glace">
+          <span class="framed"><img src="assets-a/img-114161101a77.jpg" srcset="assets-a/img-114161101a77.jpg 500w" sizes="(max-width:720px) 44vw, 280px" alt="Des branches prises dans la glace, cristallisées" width="500" height="333" loading="lazy" /></span>
+        </button>
+        <figcaption>Branches de glace</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-b/img-b0f7468d8f13.jpg" data-cap="La banquette rouge">
+          <span class="framed"><img src="assets-a/img-4f6f7d1f48f5.jpg" srcset="assets-a/img-4f6f7d1f48f5.jpg 500w" sizes="(max-width:720px) 44vw, 280px" alt="Une banquette rouge dans un intérieur aux murs clairs" width="500" height="333" loading="lazy" /></span>
+        </button>
+        <figcaption>La banquette rouge</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-b/img-b8a3b8a347be.jpg" data-cap="Le corridor">
+          <span class="framed"><img src="assets-a/img-024a60a78bc5.jpg" srcset="assets-a/img-024a60a78bc5.jpg 500w" sizes="(max-width:720px) 44vw, 280px" alt="Un long corridor aux tuyaux apparents, en point de fuite" width="333" height="500" loading="lazy" style="object-position:center 42%" /></span>
+        </button>
+        <figcaption>Le corridor</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-a/img-0eb0c06e00e6.jpg" data-cap="La ruine verte">
+          <span class="framed"><img src="assets-a/img-14b23979da3b.jpg" srcset="assets-a/img-14b23979da3b.jpg 500w" sizes="(max-width:720px) 44vw, 280px" alt="Une structure de béton envahie de verdure" width="500" height="333" loading="lazy" /></span>
+        </button>
+        <figcaption>La ruine verte</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-b/img-b77b68fa5f36.jpg" data-cap="Immeuble rouge, la nuit">
+          <span class="framed"><img src="assets-a/img-29861ec90214.jpg" srcset="assets-a/img-29861ec90214.jpg 500w" sizes="(max-width:720px) 44vw, 280px" alt="La façade rouge d'un immeuble, photographiée la nuit" width="500" height="333" loading="lazy" /></span>
+        </button>
+        <figcaption>Immeuble rouge, la nuit</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-a/img-7be13097d81e.jpg" data-cap="La grange">
+          <span class="framed"><img src="assets-a/img-61cce9574aab.jpg" srcset="assets-a/img-61cce9574aab.jpg 500w" sizes="(max-width:720px) 44vw, 280px" alt="Une grange au milieu d'un champ" width="500" height="333" loading="lazy" /></span>
+        </button>
+        <figcaption>La grange</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-b/img-d73c4c807c95.jpg" data-cap="Le goéland">
+          <span class="framed"><img src="assets-a/img-226be92dd063.jpg" srcset="assets-a/img-226be92dd063.jpg 500w" sizes="(max-width:720px) 44vw, 280px" alt="Un goéland en vol, sur fond de ciel et d'industrie floue" width="500" height="333" loading="lazy" /></span>
+        </button>
+        <figcaption>Le goéland</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-a/img-77445bc8e16f.jpg" data-cap="Le globe, les souliers, le patin">
+          <span class="framed"><img src="assets-a/img-172650a95a50.jpg" srcset="assets-a/img-172650a95a50.jpg 500w" sizes="(max-width:720px) 44vw, 280px" alt="Un globe terrestre parmi des souliers et un patin, en lumière bleue" width="500" height="333" loading="lazy" /></span>
+        </button>
+        <figcaption>Le globe, les souliers, le patin</figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-full="assets-a/img-1930ab8b78c9.jpg" data-cap="Fleur brûlée dans la neige">
+          <span class="framed"><img src="assets-b/img-d21d8f10f114.jpg" srcset="assets-b/img-d21d8f10f114.jpg 500w" sizes="(max-width:720px) 44vw, 280px" alt="Une fleur brûlée sur sa tige, dans la neige, une flamme au sommet" width="333" height="500" loading="lazy" style="object-position:center 22%" /></span>
+        </button>
+        <figcaption>Fleur brûlée dans la neige</figcaption>
+      </figure>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ DOSSIER DE PRESSE — les articles en citations ============ -->
+  <main class="page" id="page-presse" data-page="presse">
+    <div class="page-head">
+      <h2>Dossier de presse</h2>
+      <p class="lead">Quatre articles en citations — cliquez le scan pour lire l'article en entier — puis les repères du parcours.</p>
+    </div>
+    <div class="press-quotes" data-lightbox-grid>
+      <article class="press-entry">
+        <div>
+          <blockquote><p class="pq-quote">« Il n'y a pas d'équivalent à 52X. Le groupe de quatre musiciens de la région carbure à la création originale éclatée. Hors des sentiers battus par d'autres, il se permet la liberté de pouvoir explorer... »</p></blockquote>
+          <p class="pq-excerpt">« Une douzaine de compositions originales, tantôt très accessibles, tantôt à tendances actuelles, qui engendrent une atmosphère propice au voyage... À peine une ou deux interprétations, apprêtées à la sauce 52X. »</p>
+          <p class="pq-source"><strong>« 52X : hors des sentiers battus... »</strong> — Alain Bergeron · Vie communautaire et loisirs (journal)</p>
+        </div>
+        <figure class="pq-scan">
+          <button type="button" data-full="assets-b/img-ee1144b7f6a4.jpg" data-cap="52X : hors des sentiers battus... — Alain Bergeron, journal (Vie communautaire et loisirs)">
+            <span class="framed"><img src="assets-b/img-ee1144b7f6a4.jpg" alt="Scan de l'article : 52X, hors des sentiers battus — portrait du groupe" width="1225" height="1600" loading="lazy" /></span>
+          </button>
+          <figcaption>Le scan complet — cliquez pour agrandir</figcaption>
+        </figure>
+      </article>
+      <article class="press-entry">
+        <div>
+          <blockquote><p class="pq-quote">« C'est en fait un ramassis de pièces qu'on fait depuis longtemps. Le CD en aura coulé les structures dans le béton »</p></blockquote>
+          <p class="pq-who">— Cédric Allard, cité dans l'article</p>
+          <p class="pq-excerpt">« Après bien des efforts, le groupe 52x a finalement réussi à auto produire son premier CD. Le disque, gravé à 1 000 exemplaires, est intitulé « L'affaire quelque chose 52x ». »</p>
+          <p class="pq-source"><strong>« 52x présente L'affaire quelque chose »</strong> — Manon Toupin · Vie communautaire et loisirs (journal), page 38</p>
+        </div>
+        <figure class="pq-scan">
+          <button type="button" data-full="assets-a/img-14c928fc4482.jpg" data-cap="52x présente L'affaire quelque chose — Manon Toupin, journal">
+            <span class="framed"><img src="assets-a/img-14c928fc4482.jpg" alt="Scan de l'article : 52x présente L'affaire quelque chose, le premier album du groupe" width="1600" height="1483" loading="lazy" /></span>
+          </button>
+          <figcaption>Le scan complet — cliquez pour agrandir</figcaption>
+        </figure>
+      </article>
+      <article class="press-entry">
+        <div>
+          <blockquote><p class="pq-quote">« Au cœur du prisme, il y a mon regard sur les gens qui donnent à ma vie son essence, mais aussi des destins individuels qui ne peuvent se résumer sous un simple nom de couleur »</p></blockquote>
+          <p class="pq-who">— Patrick Vachon, cité dans l'article</p>
+          <p class="pq-excerpt">« Grâce à la bourse obtenue du Fonds de soutien aux initiatives de création et de diffusion professionnelles de Victoriaville, Patrick Vachon réalisera un projet d'exposition intitulé « Du propre au commun : voyage au cœur d'un prisme ». »</p>
+          <p class="pq-source"><strong>« Du propre au commun : voyage au cœur d'un prisme »</strong> — Manon Toupin</p>
+        </div>
+        <figure class="pq-scan">
+          <button type="button" data-full="assets-a/img-0e5ddcb02571.jpg" data-cap="Du propre au commun : voyage au cœur d'un prisme — Manon Toupin">
+            <span class="framed"><img src="assets-a/img-0e5ddcb02571.jpg" alt="Scan de l'article : Du propre au commun, voyage au cœur d'un prisme — l'exposition" width="839" height="1600" loading="lazy" /></span>
+          </button>
+          <figcaption>Le scan complet — cliquez pour agrandir</figcaption>
+        </figure>
+      </article>
+      <article class="press-entry">
+        <div>
+          <blockquote><p class="pq-quote">« Quand je dis aux gens que j'ai décidé de faire tous les styles ensemble en même temps, ils me disent que c'est risqué »</p></blockquote>
+          <p class="pq-who">— Patrick Vachon, cité dans l'article</p>
+          <p class="pq-excerpt">« Dans le cadre des Journées de la culture, Patrick Vachon présente l'exposition multimédia Du propre au commun : voyage au cœur d'un prisme, du vendredi 28 septembre au dimanche 30 septembre, au GRAVE. Artiste de tous les talents – ou presque – Patrick Vachon ne se contentera pas de présenter l'œuvre d'un seul médium : il aura recours à une panoplie de disciplines, photographie, art numérique, musique, littérature et vidéo. »</p>
+          <p class="pq-source"><strong>« Patrick Vachon, voyage au cœur de tous les sens »</strong> — L'Écho de Victoriaville · Charles-Étienne Bélisle</p>
+        </div>
+        <figure class="pq-scan">
+          <button type="button" data-full="assets-b/img-89cecfb49497.jpg" data-cap="Patrick Vachon, voyage au cœur de tous les sens — L'Écho de Victoriaville">
+            <span class="framed"><img src="assets-b/img-89cecfb49497.jpg" alt="Scan de l'article : Patrick Vachon, voyage au cœur de tous les sens — L'Écho de Victoriaville" width="700" height="527" loading="lazy" /></span>
+          </button>
+          <figcaption>Le scan complet — cliquez pour agrandir</figcaption>
+        </figure>
+      </article>
+    </div>
+    <h3 class="press-subhead">Repères</h3>
+    <div class="press-list">
+      <div class="press-item">
+        <div class="k">Artiste</div>
+        <div class="v"><strong>Patrick Vachon</strong> — artiste pluridisciplinaire, région Centre-du-Québec (Bois-Francs). Peinture, mosaïque de céramique, sculpture, arts numériques, film, création sonore.</div>
+      </div>
+      <div class="press-item">
+        <div class="k">Pratique</div>
+        <div class="v">Début de la pratique artistique.</div>
+      </div>
+      <div class="press-item">
+        <div class="k">Prisme</div>
+        <div class="v"><em>Voyage au coeur d'un prisme</em> — film, dans Du propre au commun.</div>
+      </div>
+      <div class="press-item">
+        <div class="k">Formation</div>
+        <div class="v"><strong>Certificat en art numérique</strong>, UQAC.</div>
+      </div>
+      <div class="press-item">
+        <div class="k">3REG</div>
+        <div class="v"><strong>3REG</strong>, Chicoutimi — collectif de création sous contrainte; une quinzaine de courts métrages expérimentaux, dont <em>Erreur 404</em> et <em>Croisière sur le Nihil</em>.</div>
+      </div>
+      <div class="press-item">
+        <div class="k">Formation</div>
+        <div class="v">Formation Coolux.</div>
+      </div>
+      <div class="press-item">
+        <div class="k">Fonderie</div>
+        <div class="v">Technicien en fonderie d'art à la <strong>Fonderie d'art d'Inverness</strong> — coulée, cires, moules, patines; le cycle complet de la cire perdue.</div>
+      </div>
+      <div class="press-item">
+        <div class="k">Expositions</div>
+        <div class="v"><em>Le passer du présent au futur imparfait</em> (avec le spectacle <em>L'expérience V</em>) · <em>La familia escondida</em>, galerie de l'École du Meuble et Vieux St-Pierre.</div>
+      </div>
+      <div class="press-item">
+        <div class="k">Scène</div>
+        <div class="v">Technicien de scène depuis plus de <strong>25 ans</strong> — son, éclairage, vidéo, projection. Emploi marquant : Festival International de Musique Actuelle de Victoriaville (FIMAV).</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ CONTACT ============ -->
+  <main class="page" id="page-contact" data-page="contact">
+    <div class="page-head">
+      <h2>Contact</h2>
+    </div>
+    <div class="contact-block">
+      <p>Pour une exposition, une collaboration ou une question sur une oeuvre :</p>
+      <p class="mail"><a href="mailto:patartiste76@hotmail.com">patartiste76@hotmail.com</a></p>
+      <p>Patrick Vachon — Inverness, Centre-du-Québec.</p>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <p>Patrick Vachon · Centre-du-Québec</p>
+    <p><a href="mailto:patartiste76@hotmail.com">patartiste76@hotmail.com</a></p>
+  </footer>
+
+</div>
+
+<!-- Visionneuse plein écran -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo en plein écran">
+  <div class="lb-top">
+    <span class="lb-count" id="lbCount" aria-live="polite"></span>
+    <span class="lb-actions">
+      <button type="button" class="lb-fs" id="lbZoom">Zoom</button>
+      <button type="button" class="lb-fs" id="lbFs">Plein écran</button>
+      <button type="button" class="lb-close" id="lbClose" aria-label="Fermer">×</button>
+    </span>
+  </div>
+  <p class="lb-note" id="lbNote" hidden>Le navigateur refuse le plein écran dans cet aperçu — l'image est déjà au plus grand de l'espace offert ici. Pour la voir vraiment plein écran : <a id="lbOpenImg" href="#" target="_blank" rel="noopener">ouvrir l'image seule</a>.</p>
+  <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Photo précédente">‹</button>
+  <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Photo suivante">›</button>
+  <figure>
+    <div class="lb-stage" id="lbStage">
+      <img id="lbImg" alt="" />
+    </div>
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</div>
+
+<script>
+(function(){
+  var pages = {};
+  var pageEls = document.querySelectorAll("[data-page]");
+  for (var i=0;i<pageEls.length;i++) pages[pageEls[i].getAttribute("data-page")] = pageEls[i];
+
+  var mainFor = {
+    "bienvenue":"bienvenue",
+    "projets":"projets",
+    "photos":"photos",
+    "presse":"presse",
+    "contact":"contact",
+    "projet-prisme":"projets",
+    "projet-passe-present":"projets",
+    "projet-familia":"projets",
+    "projet-janine":"projets",
+    "projet-3reg":"projets",
+    "projet-fonderie":"projets",
+    "projet-mosaiques":"projets",
+    "projet-audio":"projets"
+  };
+
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  /* La boucle d'accueil « Fleur Bleu » : la vidéo doit tourner toute
+     seule. Si la lecture automatique est bloquée (fréquent dans un
+     aperçu encadré : la vidéo reste figée sur son affiche), un chien
+     de garde s'en aperçoit — le temps n'avance pas — et les six
+     photogrammes prennent le relais dans le même cadre, à coups secs,
+     au pas du stop motion, sans fondu. Au premier geste du visiteur,
+     on réessaie la vidéo ; dès qu'elle joue pour vrai, le repli
+     s'arrête. En reduced-motion : tout reste statique. */
+  var heroVideo = document.querySelector(".opening video");
+  var heroFramesEl = document.getElementById("heroFrames");
+  var heroFrameSrcs = ["assets-b/img-b48ad20a1efb.jpg","assets-a/img-19253271a1d9.jpg","assets-a/img-0520f6c3a606.jpg","assets-b/img-a288a2381ba7.jpg","assets-a/img-32d2841379e0.jpg","assets-b/img-7ef56c219242.jpg"];
+  var heroFrameTimer = null, heroFrameIdx = 0, heroWatchTimer = null;
+  for (var hf=0; hf<heroFrameSrcs.length; hf++){ var hpre = new Image(); hpre.src = heroFrameSrcs[hf]; }
+  function heroFramesStart(){
+    if (!heroFramesEl || heroFrameTimer || reduceMotion) return;
+    heroFramesEl.hidden = false;
+    if (heroVideo) heroVideo.style.visibility = "hidden";
+    heroFrameTimer = setInterval(function(){
+      heroFrameIdx = (heroFrameIdx + 1) % heroFrameSrcs.length;
+      heroFramesEl.src = heroFrameSrcs[heroFrameIdx];
+    }, 170);
+  }
+  function heroFramesStop(){
+    if (heroFrameTimer){ clearInterval(heroFrameTimer); heroFrameTimer = null; }
+    if (heroFramesEl) heroFramesEl.hidden = true;
+    if (heroVideo) heroVideo.style.visibility = "";
+  }
+  function heroTryPlay(){
+    if (!heroVideo || reduceMotion) return;
+    try{
+      var p = heroVideo.play();
+      if (p && p.catch) p.catch(function(){ heroFramesStart(); });
+    }catch(e){ heroFramesStart(); }
+  }
+  function heroWatch(){
+    if (!heroVideo || reduceMotion) return;
+    if (heroWatchTimer) clearTimeout(heroWatchTimer);
+    var t0 = heroVideo.currentTime;
+    heroWatchTimer = setTimeout(function(){
+      var playing = !heroVideo.paused && heroVideo.currentTime > t0 + 0.15;
+      if (!playing) heroFramesStart();
+    }, 1800);
+  }
+  function startHero(){
+    if (reduceMotion) return;
+    heroTryPlay();
+    heroWatch();
+  }
+  if (heroVideo){
+    if (reduceMotion){
+      heroVideo.removeAttribute("autoplay");
+      try{ heroVideo.pause(); }catch(e){}
+    } else {
+      heroVideo.addEventListener("playing", heroFramesStop);
+      heroVideo.addEventListener("error", heroFramesStart);
+      document.addEventListener("pointerdown", function(){
+        if (heroFrameTimer) heroTryPlay();
+      });
+      startHero();
+    }
+  }
+
+  /* Photogrammes de l'accueil — le contour rouge avance d'une image à
+     l'autre par sauts secs, au pas du stop motion (aucun fondu).
+     En reduced-motion : la planche reste statique, premier photogramme. */
+  var fsFigs = document.querySelectorAll(".fs-track figure");
+  if (fsFigs.length > 1 && !reduceMotion){
+    var fsIdx = 0;
+    setInterval(function(){
+      fsFigs[fsIdx].classList.remove("on");
+      fsIdx = (fsIdx + 1) % fsFigs.length;
+      fsFigs[fsIdx].classList.add("on");
+    }, 780);
+  }
+
+  var navBtns = document.querySelectorAll(".main-nav button");
+
+  function showPage(id){
+    if (!pages[id]) id = "bienvenue";
+    for (var k in pages) pages[k].classList.toggle("active", k === id);
+    var activeMain = mainFor[id] || "bienvenue";
+    for (var j=0;j<navBtns.length;j++){
+      navBtns[j].classList.toggle("active", navBtns[j].getAttribute("data-go") === activeMain);
+    }
+    // Mettre en pause les médias des pages cachées
+    var medias = document.querySelectorAll("video, audio");
+    for (var m=0;m<medias.length;m++){ try{ medias[m].pause(); }catch(e){} }
+    // … sauf la boucle d'accueil, qui repart quand on revient à Bienvenue
+    if (id === "bienvenue") startHero();
+    else heroFramesStop();
+    window.scrollTo({top:0, behavior:"auto"});
+    document.querySelector(".sheet").scrollIntoView({block:"start"});
+  }
+
+  document.addEventListener("click", function(ev){
+    var t = ev.target;
+    while (t && t !== document.body){
+      if (t.getAttribute && t.getAttribute("data-go")){ showPage(t.getAttribute("data-go")); return; }
+      t = t.parentNode;
+    }
+  });
+
+  // Lien profond par # (ex. #photos, #projet-prisme)
+  function fromHash(){
+    var h = (location.hash || "").replace("#","");
+    if (h && pages[h]) showPage(h);
+  }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+
+  /* Galerie du Prisme — passage d'une image à l'autre par paliers secs */
+  var gal = document.querySelector("[data-gallery]");
+  if (gal){
+    var imgs = gal.querySelectorAll(".gallery-main img");
+    var thumbs = gal.querySelectorAll(".gal-thumbs button");
+    var count = gal.querySelector(".gal-count");
+    var idx = 0, timer = null;
+    function goTo(n){
+      idx = (n + imgs.length) % imgs.length;
+      for (var a=0;a<imgs.length;a++) imgs[a].classList.toggle("on", a===idx);
+      for (var b=0;b<thumbs.length;b++) thumbs[b].classList.toggle("on", b===idx);
+      if (count) count.textContent = (idx+1) + " / " + imgs.length;
+    }
+    function startAuto(){
+      stopAuto();
+      if (reduceMotion) return;
+      timer = setInterval(function(){ goTo(idx+1); }, 6000);
+    }
+    function stopAuto(){ if (timer){ clearInterval(timer); timer=null; } }
+    gal.querySelector(".g-prev").addEventListener("click", function(){ goTo(idx-1); startAuto(); });
+    gal.querySelector(".g-next").addEventListener("click", function(){ goTo(idx+1); startAuto(); });
+    for (var tI=0;tI<thumbs.length;tI++){
+      (function(n){ thumbs[n].addEventListener("click", function(){ goTo(n); startAuto(); }); })(tI);
+    }
+    gal.addEventListener("mouseenter", stopAuto);
+    gal.addEventListener("mouseleave", startAuto);
+    startAuto();
+  }
+
+  /* Révélation au défilement — la saccade : chaque image et chaque bloc
+     entre par un saut franc en paliers secs (animation cadreIn), décalé
+     du précédent du même lot d'un battement entier (grille de 120 ms,
+     --d ci-dessous) pour tomber comme des photogrammes successifs.
+     Le texte n'est jamais visé.
+     En reduced-motion, ou sans IntersectionObserver : tout est affiché
+     d'emblée, rien ne bouge. */
+  var revealEls = [];
+  (function(){
+    var sel = ".page figure, .page .gallery, .doors .door, .project-list .project-row, .film-list .film-card, .press-quotes .press-entry, .steps .step, .album-list .album-row, .media-block, .section-band, .bandcamp-block";
+    var found = document.querySelectorAll(sel);
+    for (var r=0;r<found.length;r++){
+      var el = found[r], nested = false;
+      for (var q=0;q<revealEls.length;q++){ if (revealEls[q].contains(el)){ nested = true; break; } }
+      if (!nested){ el.classList.add("reveal"); revealEls.push(el); }
+    }
+  })();
+  if (reduceMotion || !("IntersectionObserver" in window)){
+    for (var s=0;s<revealEls.length;s++) revealEls[s].classList.add("in");
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      var batch = 0;
+      for (var e=0;e<entries.length;e++){
+        if (!entries[e].isIntersecting) continue;
+        var t = entries[e].target;
+        t.style.setProperty("--d", Math.min(batch,5)*120 + "ms");
+        batch++;
+        t.classList.add("in");
+        io.unobserve(t);
+      }
+    }, {threshold:.12, rootMargin:"0px 0px -5% 0px"});
+    for (var o=0;o<revealEls.length;o++) io.observe(revealEls[o]);
+  }
+
+  /* Grilles d'images — visionneuse plein écran partagée.
+     Au clic, l'image s'affiche sur toute la surface de l'écran
+     (contain : entière, jamais recadrée, agrandie jusqu'au bord).
+     La navigation ‹ ›, les flèches du clavier et le glissement
+     tactile restent dans la grille d'où l'on vient ; le compteur
+     situe la photo dans sa série. Le bouton « Plein écran » demande
+     le vrai plein écran système ; si le navigateur le refuse (aperçu
+     encadré), un mot l'explique et offre l'image seule. Le bouton
+     « Zoom » (ou un clic sur l'image) double la taille, défiliable.
+     À la fermeture, on sort du plein écran système. */
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbCap = document.getElementById("lbCap");
+  var lbCount = document.getElementById("lbCount");
+  var lbPrev = document.getElementById("lbPrev");
+  var lbNext = document.getElementById("lbNext");
+  var lbGroup = [], lbIdx = 0, lbOpen = false, prevOverflow = "";
+  var lbStage = document.getElementById("lbStage");
+  var lbNote = document.getElementById("lbNote");
+  var lbOpenImg = document.getElementById("lbOpenImg");
+  var lbFsBtn = document.getElementById("lbFs");
+  var lbZoomBtn = document.getElementById("lbZoom");
+
+  /* Zoom : l'image passe au double de la taille fenêtre, défiliable —
+     un clic sur l'image ou sur le bouton bascule. */
+  function setZoom(on){
+    if (!lbStage) return;
+    lbStage.classList.toggle("zoom", !!on);
+    if (lbZoomBtn) lbZoomBtn.textContent = on ? "Taille écran" : "Zoom";
+    if (!on && lbStage){ lbStage.scrollLeft = 0; lbStage.scrollTop = 0; }
+  }
+
+  /* Vrai plein écran du navigateur. Dans un aperçu encadré, le
+     navigateur le refuse : on ne laisse plus le clic sans réponse —
+     un mot s'affiche, avec l'image seule en pleine fenêtre. */
+  function fsRefused(){
+    if (lbNote) lbNote.hidden = false;
+  }
+  function tryFullscreen(){
+    if (document.fullscreenElement) return;
+    var req = lb.requestFullscreen || lb.webkitRequestFullscreen;
+    if (!req){ fsRefused(); return; }
+    try{
+      var p = req.call(lb);
+      if (p && p.catch) p.catch(function(){ fsRefused(); });
+    }catch(e){ fsRefused(); }
+  }
+  function exitFullscreen(){
+    try{
+      if (document.fullscreenElement && document.exitFullscreen){
+        var p = document.exitFullscreen();
+        if (p && p.catch) p.catch(function(){});
+      }
+    }catch(e){}
+  }
+  function showLb(n){
+    if (!lbGroup.length) return;
+    lbIdx = (n + lbGroup.length) % lbGroup.length;
+    var item = lbGroup[lbIdx];
+    lbImg.src = item.src;
+    lbImg.alt = item.cap || "";
+    if (lbOpenImg) lbOpenImg.href = item.src;
+    setZoom(false);
+    lbCap.textContent = item.cap || "";
+    lbCount.textContent = lbGroup.length > 1 ? (lbIdx + 1) + " / " + lbGroup.length : "";
+    var multi = lbGroup.length > 1;
+    lbPrev.hidden = !multi;
+    lbNext.hidden = !multi;
+    // Précharger les voisines pour que les flèches répondent net
+    for (var k = -1; k <= 1; k += 2){
+      var nb = lbGroup[(lbIdx + k + lbGroup.length) % lbGroup.length];
+      if (nb && nb.src !== item.src){ var pre = new Image(); pre.src = nb.src; }
+    }
+  }
+  function openLb(group, start){
+    lbGroup = group;
+    lbOpen = true;
+    prevOverflow = document.body.style.overflow || "";
+    document.body.style.overflow = "hidden";
+    lb.classList.add("open");
+    if (lbNote) lbNote.hidden = true;
+    showLb(start);
+  }
+  function closeLb(){
+    if (!lbOpen) return;
+    lbOpen = false;
+    lb.classList.remove("open");
+    lbImg.removeAttribute("src");
+    if (lbNote) lbNote.hidden = true;
+    document.body.style.overflow = prevOverflow;
+    exitFullscreen();
+  }
+  var grids = document.querySelectorAll("[data-lightbox-grid]");
+  for (var g=0; g<grids.length; g++){
+    grids[g].addEventListener("click", function(ev){
+      var btn = ev.target;
+      while (btn && !(btn.getAttribute && btn.getAttribute("data-full"))) btn = btn.parentNode;
+      if (!btn || !btn.getAttribute("data-full")) return;
+      var grid = btn;
+      while (grid && !(grid.getAttribute && grid.getAttribute("data-lightbox-grid") !== null)) grid = grid.parentNode;
+      var btns = grid ? grid.querySelectorAll("[data-full]") : [btn];
+      var group = [], start = 0;
+      for (var i=0;i<btns.length;i++){
+        if (btns[i] === btn) start = group.length;
+        group.push({ src: btns[i].getAttribute("data-full"), cap: btns[i].getAttribute("data-cap") || "" });
+      }
+      openLb(group, start);
+    });
+  }
+  lbPrev.addEventListener("click", function(){ showLb(lbIdx - 1); });
+  lbNext.addEventListener("click", function(){ showLb(lbIdx + 1); });
+  lbFsBtn.addEventListener("click", function(){
+    if (document.fullscreenElement) exitFullscreen();
+    else { if (lbNote) lbNote.hidden = true; tryFullscreen(); }
+  });
+  document.addEventListener("fullscreenchange", function(){
+    var on = !!document.fullscreenElement;
+    lbFsBtn.textContent = on ? "Quitter le plein écran" : "Plein écran";
+    if (on && lbNote) lbNote.hidden = true;
+  });
+  lbZoomBtn.addEventListener("click", function(){
+    setZoom(!(lbStage && lbStage.classList.contains("zoom")));
+  });
+  lbImg.addEventListener("click", function(){
+    setZoom(!(lbStage && lbStage.classList.contains("zoom")));
+  });
+  // Glissement tactile : un balayage franc change de photo
+  var touchX = null;
+  lb.addEventListener("touchstart", function(ev){
+    touchX = ev.changedTouches && ev.changedTouches.length ? ev.changedTouches[0].clientX : null;
+  }, {passive:true});
+  lb.addEventListener("touchend", function(ev){
+    if (touchX === null || lbGroup.length < 2) return;
+    var endX = ev.changedTouches && ev.changedTouches.length ? ev.changedTouches[0].clientX : touchX;
+    var dx = endX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 48) showLb(lbIdx + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+
+  /* Façades YouTube — l'iframe youtube-nocookie ne se crée qu'au clic du visiteur.
+     Avant le clic : aucun script ni lecteur YouTube n'est chargé. */
+  document.addEventListener("click", function(ev){
+    var b = ev.target;
+    while (b && !(b.classList && b.classList.contains("yt-facade"))) b = b.parentNode;
+    if (!b) return;
+    var wrap = document.createElement("span");
+    wrap.className = "yt-wrap";
+    var ifr = document.createElement("iframe");
+    ifr.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-yt") + "?autoplay=1&rel=0";
+    ifr.title = b.getAttribute("data-title") || "Lecteur YouTube";
+    ifr.setAttribute("allow", "accelerometer; autoplay; encrypted-media; picture-in-picture");
+    ifr.setAttribute("allowfullscreen", "");
+    ifr.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    wrap.appendChild(ifr);
+    b.parentNode.replaceChild(wrap, b);
+  });
+
+  document.getElementById("lbClose").addEventListener("click", closeLb);
+  document.getElementById("lbStage").addEventListener("click", function(ev){ if (ev.target === ev.currentTarget) closeLb(); });
+  document.addEventListener("keydown", function(ev){
+    if (!lbOpen) return;
+    if (ev.key === "Escape") closeLb();
+    else if (ev.key === "ArrowLeft") showLb(lbIdx - 1);
+    else if (ev.key === "ArrowRight") showLb(lbIdx + 1);
+  });
+})();
+</script>
+</body>
+</html>
