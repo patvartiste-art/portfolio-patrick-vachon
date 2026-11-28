@@ -120,3 +120,4 @@ assets-b/img-fdf317b855b3.jpg -> assets-b/patrick-vachon-coiffe.jpg
 assets-b/img-fe200ba056f3.jpg -> assets-b/patrick-vachon-le-miroir-floral-en-atelier-mosaique-pleine-grandeur.jpg
 assets-b/img-fee800043719.jpg -> assets-b/patrick-vachon-light-painting-les-lunettes.jpg
 assets-b/video-5f89e35d4c09.mp4 -> assets-b/video-5f89e35d4c09.mp4
+assets-b/img-81a9d25a85e2.jpg -> assets-b/patrick-vachon-texture-eau-glacage.jpg
