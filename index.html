@@ -779,6 +779,7 @@ figure{margin:0}
         <div class="glace-panel">
           <span class="gp-title">Fleur Bleu</span>
         </div>
+        <audio id="fleurAudio" src="assets-b/patrick-vachon-noise-12-petit-bout.mp3" loop preload="auto" autoplay></audio>
       </div>
       <figcaption class="caption">Fleur Bleu — stop motion</figcaption>
     </figure>
@@ -827,21 +828,6 @@ figure{margin:0}
       <p>Aujourd'hui, je croise image, son, prose poétique et projections numériques pour créer des œuvres hybrides.</p>
     </div>
 
-    <!-- Trois portes, une image chacune -->
-    <div class="doors">
-      <a href="realisations.html" class="door" >
-        <span class="framed"><img src="assets-b/patrick-vachon-pinceaux-tubes-de-peinture-et-palette-d-artis.webp" alt="Pinceaux, tubes de peinture et palette d'artiste — illustration — Patrick Vachon" loading="lazy" /></span>
-        <span class="door-label">Réalisations</span>
-      </a>
-      <a href="films.html" class="door" >
-        <span class="framed"><img src="assets-b/patrick-vachon-camera-de-cinema-ancienne-sur-trepied-illustr.webp" alt="Caméra de cinéma ancienne sur trépied — illustration — Patrick Vachon" loading="lazy" /></span>
-        <span class="door-label">Films</span>
-      </a>
-      <a href="photos.html" class="door" >
-        <span class="framed"><img src="assets-b/patrick-vachon-appareil-photo-argentique-illustration.webp" alt="Appareil photo argentique — illustration — Patrick Vachon" loading="lazy" /></span>
-        <span class="door-label">Photos</span>
-      </a>
-    </div>
   </main>
 
   <footer class="site-foot">
@@ -888,6 +874,14 @@ figure{margin:0}
      on réessaie la vidéo ; dès qu'elle joue pour vrai, le repli
      s'arrête. En reduced-motion : tout reste statique. */
   var heroVideo = document.querySelector(".opening video");
+  var fleurAudio = document.getElementById("fleurAudio");
+  if (fleurAudio) {
+    var fleurSonStart = function () { fleurAudio.play().catch(function () {}); };
+    fleurSonStart();
+    ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
+      document.addEventListener(ev, fleurSonStart, { once: true });
+    });
+  }
   var heroFramesEl = document.getElementById("heroFrames");
   var heroFrameSrcs = ["assets-b/patrick-vachon-fleur-bleu-photogramme-1-la-rose-approche-enc.jpg","assets-a/patrick-vachon-fleur-bleu-photogramme-2-la-rose-bleu-noir-de.jpg","assets-a/patrick-vachon-fleur-bleu-photogramme-3-la-rose-face-a-l-obj.jpg","assets-b/patrick-vachon-fleur-bleu-photogramme-4-la-rose-bascule.jpg","assets-a/patrick-vachon-fleur-bleu-photogramme-5-des-braises-rougeoie.jpg","assets-b/patrick-vachon-fleur-bleu-photogramme-6-la-rose-traversee-d.jpg"];
   var heroFrameTimer = null, heroFrameIdx = 0, heroWatchTimer = null;
