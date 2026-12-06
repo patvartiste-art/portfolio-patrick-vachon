@@ -879,7 +879,7 @@ figure{margin:0}
   var heroVideo = document.querySelector(".opening video");
   var fleurAudio = document.getElementById("fleurAudio");
   if (fleurAudio) {
-    fleurAudio.volume = 0.40; /* -8 dB au total, demande de Patrick 2026-12-05 */
+    fleurAudio.volume = 0.32; /* -10 dB au total, demande de Patrick 2026-12-05 */
     var fleurSonStart = function () { fleurAudio.play().catch(function () {}); };
     fleurSonStart();
     ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
