@@ -1300,7 +1300,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 
 <!-- L'œil de Contre-Impro : anarchique, cligne dans le cercle, regarde parfois le curseur. Clique : rien -->
-<div id="oeil-contre-impro" aria-hidden="true" style="position:fixed;width:110px;height:110px;left:78%;top:22%;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background-image:url('assets-b/patrick-vachon-contre-impro-3reg-court-metrage-pleine-grandeur.jpg');background-size:340% auto;background-position:72% 46%;box-shadow:0 10px 34px rgba(0,0,0,.30);pointer-events:none;z-index:40">
+<div id="oeil-contre-impro" aria-hidden="true" style="position:fixed;width:110px;height:110px;left:78%;top:22%;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background-image:url('assets-b/patrick-vachon-contre-impro-3reg-court-metrage-pleine-grandeur.jpg');background-size:340% auto;background-position:72% 46%;box-shadow:0 10px 34px rgba(0,0,0,.30);pointer-events:auto;cursor:pointer;z-index:40" title="Clique : audio ou vidéo, au hasard">
 <div id="oeil-paupiere-haut" style="position:absolute;left:0;right:0;top:0;height:0;background:linear-gradient(#7a2418,#4a120c);transition:height .09s ease-in"></div>
 <div id="oeil-paupiere-bas" style="position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#4a120c,#7a2418);transition:height .09s ease-in"></div>
 </div>
@@ -1321,6 +1321,18 @@ setTimeout(function(){ph.style.height='0';pb.style.height='0';
 if(Math.random()<.2)setTimeout(blink,260);},130);
 setTimeout(blink,7200+Math.random()*13800);}
 setTimeout(blink,1600);
+
+e.addEventListener('click',function(){var liens=[
+'https://www.youtube.com/watch?v=gt19UPpnMq8',
+'https://www.youtube.com/watch?v=Lv1ogZLXsIA',
+'https://www.youtube.com/watch?v=Fr1fbfUxYog',
+'https://www.youtube.com/watch?v=hm1JlhePJKA',
+'https://www.youtube.com/watch?v=w2XXe-_Qz4M',
+'https://vimeo.com/105993203',
+'https://vimeo.com/105992302',
+'https://patrickvachon.bandcamp.com/',
+'films.html','audio.html'];
+window.open(liens[Math.floor(Math.random()*liens.length)],'_blank');});
 (function loop(){x+=(tx-x)*.0375;y+=(ty-y)*.0375;e.style.left=x+'px';e.style.top=y+'px';requestAnimationFrame(loop);})();})();
 </script>
 </body>
