@@ -1298,24 +1298,30 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </script>
 
 
-<!-- L'œil de Contre-Impro : volonté propre, il cligne, il regarde parfois le curseur. Clique : rien -->
-<div id="oeil-contre-impro" aria-hidden="true" style="position:fixed;width:110px;height:110px;left:78%;top:22%;transform:translate(-50%,-50%);border-radius:50%;background-image:url('assets-b/patrick-vachon-contre-impro-3reg-court-metrage-pleine-grandeur.jpg');background-size:340% auto;background-position:72% 46%;box-shadow:0 10px 34px rgba(0,0,0,.30);pointer-events:none;z-index:40;transition:height .09s ease-in"></div>
+
+<!-- L'œil de Contre-Impro : anarchique, cligne dans le cercle, regarde parfois le curseur. Clique : rien -->
+<div id="oeil-contre-impro" aria-hidden="true" style="position:fixed;width:110px;height:110px;left:78%;top:22%;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background-image:url('assets-b/patrick-vachon-contre-impro-3reg-court-metrage-pleine-grandeur.jpg');background-size:340% auto;background-position:72% 46%;box-shadow:0 10px 34px rgba(0,0,0,.30);pointer-events:none;z-index:40">
+<div id="oeil-paupiere-haut" style="position:absolute;left:0;right:0;top:0;height:0;background:linear-gradient(#7a2418,#4a120c);transition:height .09s ease-in"></div>
+<div id="oeil-paupiere-bas" style="position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#4a120c,#7a2418);transition:height .09s ease-in"></div>
+</div>
 <script>
 (function(){var e=document.getElementById('oeil-contre-impro');if(!e)return;
+var ph=document.getElementById('oeil-paupiere-haut'),pb=document.getElementById('oeil-paupiere-bas');
 var tx=window.innerWidth*.78,ty=window.innerHeight*.22,x=tx,y=ty,mx=x,my=y;
 document.addEventListener('pointermove',function(ev){mx=ev.clientX;my=ev.clientY;
 var px=mx/window.innerWidth,py=my/window.innerHeight;
 e.style.backgroundPosition=(72+(px-.5)*16)+'% '+(46+(py-.5)*16)+'%';});
 function decide(){var r=Math.random();
-if(r<.35){tx=mx+120-Math.random()*240;ty=my+90-Math.random()*180;}
-else if(r<.8){tx=window.innerWidth*(.12+Math.random()*.76);ty=window.innerHeight*(.14+Math.random()*.66);}
-setTimeout(decide,2600+Math.random()*4200);}
-setTimeout(decide,1500);
-function blink(){e.style.height='10px';setTimeout(function(){e.style.height='110px';
-if(Math.random()<.25)setTimeout(blink,220);},110);
-setTimeout(blink,1800+Math.random()*4200);}
-setTimeout(blink,1200);
-(function loop(){x+=(tx-x)*.018;y+=(ty-y)*.018;e.style.left=x+'px';e.style.top=y+'px';requestAnimationFrame(loop);})();})();
+if(r<.3){tx=mx+140-Math.random()*280;ty=my+100-Math.random()*200;}
+else{tx=window.innerWidth*(.12+Math.random()*.76);ty=window.innerHeight*(.14+Math.random()*.66);}
+setTimeout(decide,4200+Math.random()*5200);}
+setTimeout(decide,2000);
+function blink(){ph.style.height='56px';pb.style.height='56px';
+setTimeout(function(){ph.style.height='0';pb.style.height='0';
+if(Math.random()<.2)setTimeout(blink,260);},130);
+setTimeout(blink,2400+Math.random()*4600);}
+setTimeout(blink,1600);
+(function loop(){x+=(tx-x)*.012;y+=(ty-y)*.012;e.style.left=x+'px';e.style.top=y+'px';requestAnimationFrame(loop);})();})();
 </script>
 </body>
 </html>
