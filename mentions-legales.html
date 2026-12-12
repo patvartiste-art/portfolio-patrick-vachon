@@ -1108,16 +1108,16 @@ document.addEventListener('pointermove',function(ev){mx=ev.clientX;my=ev.clientY
 var px=mx/window.innerWidth,py=my/window.innerHeight;
 e.style.backgroundPosition=(72+(px-.5)*16)+'% '+(46+(py-.5)*16)+'%';});
 function decide(){var r=Math.random();
-if(r<.3){tx=mx+140-Math.random()*280;ty=my+100-Math.random()*200;}
+if(r<.45){tx=mx+140-Math.random()*280;ty=my+100-Math.random()*200;}
 else{tx=window.innerWidth*(.12+Math.random()*.76);ty=window.innerHeight*(.14+Math.random()*.66);}
-setTimeout(decide,4200+Math.random()*5200);}
+setTimeout(decide,3200+Math.random()*4200);}
 setTimeout(decide,2000);
 function blink(){ph.style.height='56px';pb.style.height='56px';
 setTimeout(function(){ph.style.height='0';pb.style.height='0';
 if(Math.random()<.2)setTimeout(blink,260);},130);
 setTimeout(blink,2400+Math.random()*4600);}
 setTimeout(blink,1600);
-(function loop(){x+=(tx-x)*.012;y+=(ty-y)*.012;e.style.left=x+'px';e.style.top=y+'px';requestAnimationFrame(loop);})();})();
+(function loop(){x+=(tx-x)*.025;y+=(ty-y)*.025;e.style.left=x+'px';e.style.top=y+'px';requestAnimationFrame(loop);})();})();
 </script>
 </body>
 </html>
