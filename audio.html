@@ -1114,5 +1114,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   });
 })();
 </script>
+
+<!-- L'œil de Contre-Impro : il suit le curseur, un peu en retard, sur toutes les pages. Clique : rien -->
+<div id="oeil-contre-impro" aria-hidden="true" style="position:fixed;width:110px;height:110px;left:78%;top:22%;transform:translate(-50%,-50%);border-radius:50%;background-image:url('assets-b/patrick-vachon-contre-impro-3reg-court-metrage-pleine-grandeur.jpg');background-size:340% auto;background-position:72% 46%;box-shadow:0 10px 34px rgba(0,0,0,.30);pointer-events:none;z-index:40"></div>
+<script>
+(function(){var e=document.getElementById('oeil-contre-impro');if(!e)return;
+var tx=window.innerWidth*.78,ty=window.innerHeight*.22,x=tx,y=ty,last=Date.now();
+document.addEventListener('pointermove',function(ev){tx=ev.clientX+90;ty=ev.clientY+70;last=Date.now();
+var px=ev.clientX/window.innerWidth,py=ev.clientY/window.innerHeight;
+e.style.backgroundPosition=(72+(px-.5)*14)+'% '+(46+(py-.5)*14)+'%';});
+function w(){if(Date.now()-last>5000){tx=window.innerWidth*(.14+Math.random()*.72);ty=window.innerHeight*(.16+Math.random()*.62);}setTimeout(w,3600+Math.random()*2800);}
+setTimeout(w,4000);
+(function loop(){x+=(tx-x)*.045;y+=(ty-y)*.045;e.style.left=x+'px';e.style.top=y+'px';requestAnimationFrame(loop);})();})();
+</script>
 </body>
 </html>
