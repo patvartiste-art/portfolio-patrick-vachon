@@ -1294,7 +1294,7 @@ var ph=document.getElementById('oeil-paupiere-haut'),pb=document.getElementById(
 var tx=window.innerWidth*.78,ty=window.innerHeight*.22,x=tx,y=ty,mx=x,my=y;
 document.addEventListener('pointermove',function(ev){mx=ev.clientX;my=ev.clientY;
 var px=mx/window.innerWidth,py=my/window.innerHeight;
-e.style.backgroundPosition=(72+(px-.5)*16)+'% '+(46+(py-.5)*16)+'%';});
+e.style.backgroundPosition=(72-(px-.5)*16)+'% '+(46-(py-.5)*16)+'%';});
 function decide(){var r=Math.random();
 if(r<.45){tx=mx+140-Math.random()*280;ty=my+100-Math.random()*200;}
 else{tx=window.innerWidth*(.12+Math.random()*.76);ty=window.innerHeight*(.14+Math.random()*.66);}
